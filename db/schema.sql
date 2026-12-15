@@ -1,0 +1,1 @@
+-- TODO: schéma SQL de la base de données (tables users, messages, index, contraintes).
