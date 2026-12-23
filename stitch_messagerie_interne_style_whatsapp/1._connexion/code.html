@@ -1,0 +1,167 @@
+<!DOCTYPE html><html lang="fr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Connexion — FilDirect</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#008069',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#006B58',
+        'secondary': '#42655A',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#C4EBDD',
+        'on-secondary-container': '#00382C',
+        'surface': '#FFFFFF',
+        'on-surface': '#111B21',
+        'surface-container-low': '#F0F2F5',
+        'surface-container': '#E9EDEF',
+        'surface-container-high': '#DFE4E0',
+        'on-surface-variant': '#54656F',
+        'outline': '#8696A0',
+        'outline-variant': '#E9EDEF',
+        'chat-canvas': '#EFEAE2',
+        'bubble-sent': '#D9FDD3',
+        'on-bubble-sent': '#111B21',
+        'bubble-received': '#FFFFFF',
+        'on-bubble-received': '#111B21',
+        'system-notice': '#FFEECD',
+        'on-system-notice': '#54656F',
+        'status-online': '#25D366',
+        'status-offline': '#8696A0',
+        'avatar-group': '#008069',
+        'avatar-user-a': '#027EB5',
+        'avatar-user-b': '#8E4232',
+        'avatar-user-c': '#6C4AB6',
+        'avatar-user-d': '#2B6CB0',
+        'on-avatar': '#FFFFFF',
+        'sender-a': '#027EB5',
+        'sender-b': '#8E4232',
+        'sender-c': '#6C4AB6',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+      },
+      fontFamily: {
+        'headline': ['"Archivo"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['15px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'instant': '0ms',
+      },
+      transitionDelay: {
+        'instant': '0ms',
+      },
+      transitionTimingFunction: {
+        'instant': 'linear',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface-container-low text-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex flex-col bg-surface-container-low" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="h-36 bg-primary w-full shrink-0"></div>
+
+    <main class="flex-1 flex items-start justify-center px-lg -mt-20 pb-2xl">
+      <section class="w-full max-w-sm rounded-md border border-outline-variant bg-surface p-xl flex flex-col gap-xl">
+
+        <header class="flex flex-col items-center gap-sm text-center">
+          <div class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-primary text-on-primary">
+            <span class="material-symbols-outlined text-[24px]">forum</span>
+          </div>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">FilDirect</h1>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Messagerie interne</p>
+        </header>
+
+        <form id="login-form" class="flex flex-col gap-lg" novalidate>
+          <!-- COMPONENT: input-field-text -->
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-xs">
+            <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Identifiant</span>
+            <input id="login-username" type="text" value="k.benali" placeholder="Votre identifiant" autocomplete="username" class="w-full rounded border border-outline bg-surface px-md py-sm font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary">
+          </label>
+
+          <!-- COMPONENT: input-field-password -->
+          <label data-component-id="input-field-password" data-component-type="input-field" data-component-variant="password" class="flex flex-col gap-xs">
+            <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Mot de passe</span>
+            <input id="login-password" type="password" value="••••••••" placeholder="Votre mot de passe" autocomplete="current-password" class="w-full rounded border border-outline bg-surface px-md py-sm font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary">
+          </label>
+
+          <p id="login-error" role="alert" data-design-text-token="body-sm" class="font-body text-body-sm text-error">
+            Identifiant ou mot de passe incorrect.
+          </p>
+
+          <!-- COMPONENT: button-primary -->
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center rounded bg-primary hover:bg-primary-hover text-on-primary px-lg py-sm font-label text-label-lg cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+            <span data-design-text-token="label-lg">Se connecter</span>
+          </button>
+        </form>
+
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var form = document.getElementById('login-form');
+      var userInput = document.getElementById('login-username');
+      var passInput = document.getElementById('login-password');
+      var errorEl = document.getElementById('login-error');
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var user = userInput.value.trim();
+        var pass = passInput.value.trim();
+        if (!user || !pass) {
+          errorEl.textContent = 'Identifiant ou mot de passe incorrect.';
+          errorEl.hidden = false;
+        } else {
+          errorEl.hidden = true;
+        }
+      });
+    })();
+  </script>
+
+
+
+</body></html>

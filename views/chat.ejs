@@ -1,1 +1,95 @@
-<%-- TODO: page de salon de discussion (affichage des messages, formulaire d'envoi) --%>
+<%# Page 2 — Discussion générale (reproduction fidèle de la maquette Stitch 2._messagerie) %>
+<%- include('partials/head', {
+  title: 'Messagerie',
+  bodyClass: 'page-chat',
+  extraStyles: ['/css/chat.css']
+}) %>
+
+<%
+  const generalMessages = typeof messages !== 'undefined' && Array.isArray(messages) ? messages : [];
+  const participantCount = typeof members !== 'undefined' && Array.isArray(members)
+    ? members.filter((m) => m.isActive !== false).length
+    : 0;
+%>
+
+<div class="chat-layout">
+  <%- include('partials/sidebar-members', {
+    channel: 'general',
+    members,
+    currentUser,
+    generalSummary
+  }) %>
+
+  <main class="chat-main" aria-label="Discussion générale">
+    <header class="chat-header">
+      <div class="chat-header__left">
+        <div class="avatar avatar--md avatar--group" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+            <circle cx="9" cy="7" r="4"/>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="chat-header__title">Discussion générale</h1>
+          <p class="chat-header__status"><%= participantCount %> participants</p>
+        </div>
+      </div>
+
+      <span class="conn-pill conn-pill--connecting js-conn-pill" role="status">
+        <span class="conn-pill__dot" aria-hidden="true"></span>
+        <span class="js-conn-pill-text">Initialisation…</span>
+      </span>
+    </header>
+
+    <%- include('partials/connection-banner', { isPreviewMode }) %>
+
+    <section
+      class="chat-feed js-chat-feed"
+      id="chat-feed"
+      data-scope="general"
+      aria-label="Messages de la discussion générale"
+      aria-live="polite"
+    >
+      <% if (generalMessages.length === 0) { %>
+        <div class="chat-empty js-empty-state">
+          <p class="chat-empty__title">Aucun message dans la discussion générale.</p>
+        </div>
+      <% } else { %>
+        <% generalMessages.forEach((message) => { %>
+          <%- include('partials/message-item', { message, currentUser, showSenderName: true }) %>
+        <% }); %>
+      <% } %>
+    </section>
+
+    <div class="typing-row js-typing-indicator is-hidden" aria-live="polite">
+      <span class="js-typing-text"></span>
+    </div>
+
+    <footer class="composer">
+      <form class="composer__form js-general-composer" action="/chat/messages" method="POST">
+        <label for="general-message-input" class="sr-only">Écrire un message</label>
+        <input
+          type="text"
+          id="general-message-input"
+          name="content"
+          class="composer__input js-composer-input"
+          maxlength="2000"
+          placeholder="Écrire un message"
+          autocomplete="off"
+          required
+        >
+        <button type="submit" class="btn-icon btn-icon--primary" aria-label="Envoyer le message">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="22" y1="2" x2="11" y2="13"/>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+          </svg>
+        </button>
+      </form>
+      <p class="composer__error is-hidden js-composer-error" role="alert"></p>
+    </footer>
+  </main>
+</div>
+
+<%- include('partials/scripts', { extraScripts: ['/js/chat.js'] }) %>

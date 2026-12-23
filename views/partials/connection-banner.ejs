@@ -1,0 +1,10 @@
+<%# Bandeau d'état temps réel / prévisualisation UI %>
+<div class="status-banner <%= typeof isPreviewMode !== 'undefined' && isPreviewMode ? '' : 'is-hidden' %> js-connection-banner" role="status" aria-live="polite">
+  <span class="js-connection-banner-text">
+    <% if (typeof isPreviewMode !== 'undefined' && isPreviewMode) { %>
+      Mode prévisualisation UI — données simulées en attendant le branchement SQLite / Socket.IO.
+    <% } else { %>
+      Connexion au serveur temps réel…
+    <% } %>
+  </span>
+</div>

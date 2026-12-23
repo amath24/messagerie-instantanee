@@ -1,0 +1,15 @@
+<%# Page d'erreur 500 — Erreur interne serveur %>
+<%- include('../partials/head', { title: 'Erreur serveur', bodyClass: 'page-shell' }) %>
+<main class="error-main">
+  <section class="error-card">
+    <span class="badge badge--inactive">Erreur 500</span>
+    <h1 class="error-card__title">Une erreur est survenue</h1>
+    <p class="error-card__text">
+      <%= typeof message !== 'undefined' && message ? message : 'Le serveur a rencontré une erreur temporaire. Veuillez réessayer.' %>
+    </p>
+    <div class="error-card__actions">
+      <a href="/chat" class="btn btn--primary">Retour à la messagerie</a>
+    </div>
+  </section>
+</main>
+<%- include('../partials/scripts') %>

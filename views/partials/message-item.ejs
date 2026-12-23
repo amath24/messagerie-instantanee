@@ -1,0 +1,27 @@
+<%# Élément de message réutilisable (exact Stitch) : notif système #FFEECD vs bulle reçue/envoyée %>
+<%
+  const isSystem = message.type === 'system' || message.kind === 'system';
+  const meId = typeof currentUser !== 'undefined' && currentUser ? String(currentUser.id) : '';
+  const isSent = !isSystem && String(message.senderId) === meId;
+  const showSender = typeof showSenderName !== 'undefined' ? Boolean(showSenderName) : false;
+  const colorKey = message.senderColorKey || 'a';
+%>
+<% if (isSystem) { %>
+  <div class="msg--system" role="status" data-message-id="<%= message.id || '' %>">
+    <%= message.content %>
+  </div>
+<% } else { %>
+  <article
+    class="msg--user <%= isSent ? 'msg--sent' : 'msg--received' %>"
+    data-message-id="<%= message.id || '' %>"
+    data-sender-id="<%= message.senderId || '' %>"
+  >
+    <% if (!isSent && showSender && message.senderName) { %>
+      <span class="msg__sender msg__sender--<%= colorKey %>"><%= message.senderName %></span>
+    <% } %>
+    <p class="msg__text"><%= message.content %></p>
+    <% if (message.timeLabel) { %>
+      <time class="msg__time"><%= message.timeLabel %></time>
+    <% } %>
+  </article>
+<% } %>

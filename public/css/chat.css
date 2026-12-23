@@ -1,0 +1,402 @@
+/* ==========================================================================
+   FilDirect — Page 2 Messagerie (2 colonnes style WhatsApp Web — exact Stitch)
+   Fond discussion : #EFEAE2 · Bulle envoyée : #D9FDD3 · Notif système : #FFEECD
+   ========================================================================== */
+
+.page-chat {
+  height: 100vh;
+  overflow: hidden;
+}
+
+.chat-layout {
+  display: flex;
+  height: 100vh;
+  width: 100%;
+  background: var(--color-surface);
+  overflow: hidden;
+}
+
+/* ---------- Panneau gauche : profil connecté + liste des conversations ---------- */
+.sidebar {
+  width: clamp(260px, 30vw, var(--sidebar-width));
+  flex-shrink: 0;
+  background: var(--color-surface);
+  border-right: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  position: relative;
+  z-index: 2;
+}
+
+.sidebar__header {
+  height: var(--header-height);
+  padding: 0 var(--space-lg);
+  background: var(--color-surface-low);
+  border-bottom: 1px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  flex-shrink: 0;
+}
+
+.sidebar__me {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  min-width: 0;
+}
+
+.sidebar__me-info {
+  min-width: 0;
+}
+
+.sidebar__me-name {
+  margin: 0;
+  font-size: var(--text-base);
+  font-weight: 600;
+  color: var(--color-on-surface);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sidebar__me-status {
+  margin: 0;
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+/* Menu déroulant ⋮ */
+.menu-wrap {
+  position: relative;
+}
+
+.dropdown-menu {
+  position: absolute;
+  right: 0;
+  top: 44px;
+  width: 210px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-xs) 0;
+  box-shadow: var(--shadow-sm);
+  z-index: var(--z-menu);
+}
+
+.dropdown-menu__item {
+  display: flex;
+  width: 100%;
+  text-align: left;
+  border: none;
+  background: transparent;
+  padding: 9px 16px;
+  font-size: var(--text-md);
+  color: var(--color-on-surface);
+  cursor: pointer;
+}
+
+.dropdown-menu__item:hover {
+  background: var(--color-surface-low);
+}
+
+.dropdown-menu__item--danger {
+  color: var(--color-error);
+  border-top: 1px solid var(--color-border);
+}
+
+.dropdown-menu__form {
+  margin: 0;
+}
+
+/* Liste des conversations */
+.chat-list {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.chat-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-md) var(--space-lg);
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-surface);
+}
+
+.chat-item:hover {
+  background: var(--color-surface-low);
+}
+
+.chat-item.is-active {
+  background: var(--color-surface-low);
+}
+
+.chat-item__body {
+  flex: 1;
+  min-width: 0;
+}
+
+.chat-item__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+
+.chat-item__name {
+  font-size: var(--text-title);
+  font-weight: 600;
+  color: var(--color-on-surface);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chat-item__time {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+
+.chat-item__bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  margin-top: 2px;
+}
+
+.chat-item__preview {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chat-item__pin {
+  color: var(--color-text-muted);
+  flex-shrink: 0;
+}
+
+/* ---------- Zone droite : conversation active sur fond #EFEAE2 ---------- */
+.chat-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--chat-canvas);
+  overflow: hidden;
+}
+
+.chat-header {
+  height: var(--header-height);
+  padding: 0 var(--space-lg);
+  background: var(--color-surface-low);
+  border-bottom: 1px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  flex-shrink: 0;
+}
+
+.chat-header__left {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  min-width: 0;
+}
+
+.chat-header__title {
+  font-family: var(--font-sans);
+  font-size: var(--text-title);
+  font-weight: 600;
+  line-height: 22px;
+  color: var(--color-on-surface);
+}
+
+.chat-header__status {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.conn-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  color: var(--color-text-muted);
+}
+
+.conn-pill__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-full);
+  background: var(--color-offline);
+}
+
+.conn-pill--online .conn-pill__dot { background: var(--color-online); }
+.conn-pill--connecting .conn-pill__dot { background: #d97706; }
+.conn-pill--offline .conn-pill__dot { background: var(--color-error); }
+
+/* Fil de messages */
+.chat-feed {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--space-lg) var(--space-2xl);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+/* Notification système centrée en jaune très pâle (#FFEECD) */
+.msg--system {
+  align-self: center;
+  background: var(--msg-system-bg);
+  color: var(--msg-system-text);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 6px 14px;
+  margin: 4px 0;
+  max-width: 460px;
+  text-align: center;
+  font-size: var(--text-sm);
+  line-height: 18px;
+}
+
+/* Bulles messages */
+.msg--user {
+  max-width: min(65%, 560px);
+  padding: 8px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  overflow-wrap: anywhere;
+}
+
+.msg--received {
+  align-self: flex-start;
+  background: var(--msg-received-bg);
+  color: var(--msg-received-text);
+}
+
+.msg--sent {
+  align-self: flex-end;
+  background: var(--msg-sent-bg);
+  color: var(--msg-sent-text);
+}
+
+.msg__sender {
+  font-size: var(--text-base);
+  font-weight: 600;
+  line-height: 19px;
+}
+
+.msg__sender--a { color: var(--avatar-a); }
+.msg__sender--b { color: var(--avatar-b); }
+.msg__sender--c { color: var(--avatar-c); }
+.msg__sender--d { color: var(--avatar-d); }
+.msg__sender--e { color: var(--avatar-e); }
+
+.msg__text {
+  margin: 0;
+  font-size: var(--text-md);
+  line-height: 21px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.msg__time {
+  align-self: flex-end;
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+  line-height: 14px;
+  margin-top: 2px;
+}
+
+/* État vide */
+.chat-empty {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 32px;
+  text-align: center;
+  color: var(--color-text-muted);
+}
+
+.chat-empty__title {
+  font-size: var(--text-md);
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+/* Indicateur de frappe */
+.typing-row {
+  padding: 4px 32px;
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+/* Barre d'envoi en pilule */
+.composer {
+  padding: var(--space-md) var(--space-lg);
+  background: var(--color-surface-low);
+  border-top: 1px solid var(--color-border);
+  flex-shrink: 0;
+}
+
+.composer__form {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.composer__input {
+  flex: 1;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  background: var(--color-surface);
+  color: var(--color-on-surface);
+  padding: 10px 18px;
+  font-size: var(--text-md);
+  line-height: 21px;
+}
+
+.composer__input::placeholder {
+  color: var(--color-text-muted);
+}
+
+.composer__input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 1px var(--color-primary);
+}
+
+.composer__input:disabled {
+  background: var(--color-surface-container);
+  cursor: not-allowed;
+}
+
+.composer__error {
+  margin: 6px 14px 0;
+  font-size: var(--text-xs);
+  color: var(--color-error);
+}

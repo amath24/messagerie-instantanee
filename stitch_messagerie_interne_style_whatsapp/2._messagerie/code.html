@@ -1,0 +1,521 @@
+<!DOCTYPE html><html lang="fr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Messagerie — FilDirect</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#008069',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#006B58',
+        'secondary': '#42655A',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#C4EBDD',
+        'on-secondary-container': '#00382C',
+        'surface': '#FFFFFF',
+        'on-surface': '#111B21',
+        'surface-container-low': '#F0F2F5',
+        'surface-container': '#E9EDEF',
+        'surface-container-high': '#DFE4E0',
+        'on-surface-variant': '#54656F',
+        'outline': '#8696A0',
+        'outline-variant': '#E9EDEF',
+        'chat-canvas': '#EFEAE2',
+        'bubble-sent': '#D9FDD3',
+        'on-bubble-sent': '#111B21',
+        'bubble-received': '#FFFFFF',
+        'on-bubble-received': '#111B21',
+        'system-notice': '#FFEECD',
+        'on-system-notice': '#54656F',
+        'status-online': '#25D366',
+        'status-offline': '#8696A0',
+        'avatar-group': '#008069',
+        'avatar-user-a': '#027EB5',
+        'avatar-user-b': '#8E4232',
+        'avatar-user-c': '#6C4AB6',
+        'avatar-user-d': '#2B6CB0',
+        'on-avatar': '#FFFFFF',
+        'sender-a': '#027EB5',
+        'sender-b': '#8E4232',
+        'sender-c': '#6C4AB6',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+      },
+      fontFamily: {
+        'headline': ['"Archivo"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['15px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'instant': '0ms',
+      },
+      transitionDelay: {
+        'instant': '0ms',
+      },
+      transitionTimingFunction: {
+        'instant': 'linear',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface-container-low text-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] w-full flex bg-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Panneau de gauche : en-tête utilisateur + liste des conversations -->
+    <aside id="sidebar-panel" class="w-full md:w-[360px] lg:w-[380px] shrink-0 bg-surface border-r border-outline-variant flex flex-col min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+      <!-- Partie haute : avatar de la personne connectée + menu -->
+      <header class="bg-surface-container-low px-lg py-md border-b border-outline-variant flex items-center justify-between gap-md shrink-0">
+        <div class="flex items-center gap-md min-w-0">
+          <!-- COMPONENT: avatar-initials-online -->
+          <div data-component-id="avatar-initials-online" data-component-type="avatar" data-component-variant="initials" role="img" aria-label="Karim Benali — en ligne" class="relative inline-flex items-center justify-center w-10 h-10 rounded-full bg-primary text-on-avatar shrink-0">
+            <span data-design-text-token="title-sm" class="font-title text-title-sm">KB</span>
+          </div>
+          <div class="min-w-0">
+            <p data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface truncate">Karim Benali</p>
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">En ligne</p>
+          </div>
+        </div>
+
+        <div class="relative">
+          <!-- COMPONENT: button-icon-ghost -->
+          <button id="user-menu-btn" data-component-id="button-icon-ghost" data-component-type="button" data-component-variant="icon" type="button" aria-label="Menu utilisateur" aria-expanded="false" aria-controls="user-menu-dropdown" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-transparent hover:bg-surface-container text-on-surface-variant cursor-pointer">
+            <span class="material-symbols-outlined text-[22px]">more_vert</span>
+          </button>
+
+          <nav id="user-menu-dropdown" hidden class="absolute right-0 top-11 z-20 w-48 rounded border border-outline-variant bg-surface py-xs shadow-sm">
+            <button type="button" data-action="admin" class="w-full text-left px-lg py-sm font-body text-body-md text-on-surface hover:bg-surface-container-low cursor-pointer">
+              <span data-design-text-token="body-md">Administration</span>
+            </button>
+            <button type="button" data-action="close-chat" class="w-full text-left px-lg py-sm font-body text-body-md text-on-surface hover:bg-surface-container-low cursor-pointer">
+              <span data-design-text-token="body-md">Fermer la discussion</span>
+            </button>
+            <button type="button" data-action="logout" class="w-full text-left px-lg py-sm font-body text-body-md text-error hover:bg-surface-container-low cursor-pointer border-t border-outline-variant">
+              <span data-design-text-token="body-md">Déconnexion</span>
+            </button>
+          </nav>
+        </div>
+      </header>
+
+      <!-- Partie basse : liste des conversations -->
+      <nav aria-label="Conversations" class="flex-1 overflow-y-auto divide-y divide-outline-variant">
+
+        <!-- Discussion générale (épinglée) -->
+        <button type="button" data-chat-id="general" class="chat-item w-full text-left px-lg py-md flex items-center gap-md bg-surface-container-low hover:bg-surface-container-low cursor-pointer">
+          <!-- COMPONENT: avatar-group -->
+          <div data-component-id="avatar-group" data-component-type="avatar" data-component-variant="icon" role="img" aria-label="Discussion générale" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-avatar-group text-on-avatar shrink-0">
+            <span class="material-symbols-outlined text-[22px]">groups</span>
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center justify-between gap-sm">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface truncate">Discussion générale</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums shrink-0">14:32</span>
+            </div>
+            <div class="flex items-center justify-between gap-sm">
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant truncate">Mamadou Diop : Merci à toute l&#39;équipe !</p>
+              <span class="material-symbols-outlined text-[16px] text-on-surface-variant shrink-0" aria-label="Épinglée">push_pin</span>
+            </div>
+          </div>
+        </button>
+
+        <!-- Mamadou Diop (en ligne) -->
+        <button type="button" data-chat-id="mamadou" class="chat-item w-full text-left px-lg py-md flex items-center gap-md bg-surface hover:bg-surface-container-low cursor-pointer">
+          <div role="img" aria-label="Mamadou Diop — en ligne" class="relative inline-flex items-center justify-center w-11 h-11 rounded-full bg-avatar-user-a text-on-avatar shrink-0">
+            <span data-design-text-token="title-sm" class="font-title text-title-sm">MD</span>
+            <span class="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-status-online border-2 border-surface"></span>
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center justify-between gap-sm">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface truncate">Mamadou Diop</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums shrink-0">14:18</span>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant truncate">On se voit à la réunion de 15h ?</p>
+          </div>
+        </button>
+
+        <!-- Claire Moreau (en ligne) -->
+        <button type="button" data-chat-id="claire" class="chat-item w-full text-left px-lg py-md flex items-center gap-md bg-surface hover:bg-surface-container-low cursor-pointer">
+          <div role="img" aria-label="Claire Moreau — en ligne" class="relative inline-flex items-center justify-center w-11 h-11 rounded-full bg-avatar-user-b text-on-avatar shrink-0">
+            <span data-design-text-token="title-sm" class="font-title text-title-sm">CM</span>
+            <span class="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-status-online border-2 border-surface"></span>
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center justify-between gap-sm">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface truncate">Claire Moreau</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums shrink-0">13:45</span>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant truncate">J&#39;ai envoyé le compte rendu.</p>
+          </div>
+        </button>
+
+        <!-- Lucas Petit (hors ligne) -->
+        <button type="button" data-chat-id="lucas" class="chat-item w-full text-left px-lg py-md flex items-center gap-md bg-surface hover:bg-surface-container-low cursor-pointer">
+          <div role="img" aria-label="Lucas Petit — hors ligne" class="relative inline-flex items-center justify-center w-11 h-11 rounded-full bg-avatar-user-c text-on-avatar shrink-0">
+            <span data-design-text-token="title-sm" class="font-title text-title-sm">LP</span>
+            <span class="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-status-offline border-2 border-surface"></span>
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center justify-between gap-sm">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface truncate">Lucas Petit</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums shrink-0">11:20</span>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant truncate">D&#39;accord, je regarde ça demain.</p>
+          </div>
+        </button>
+
+        <!-- Nadia Mansour (en ligne) -->
+        <button type="button" data-chat-id="nadia" class="chat-item w-full text-left px-lg py-md flex items-center gap-md bg-surface hover:bg-surface-container-low cursor-pointer">
+          <div role="img" aria-label="Nadia Mansour — en ligne" class="relative inline-flex items-center justify-center w-11 h-11 rounded-full bg-avatar-user-d text-on-avatar shrink-0">
+            <span data-design-text-token="title-sm" class="font-title text-title-sm">NM</span>
+            <span class="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-status-online border-2 border-surface"></span>
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center justify-between gap-sm">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface truncate">Nadia Mansour</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums shrink-0">Hier</span>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant truncate">Parfait, merci beaucoup !</p>
+          </div>
+        </button>
+
+        <!-- Thomas Bernard (hors ligne) -->
+        <button type="button" data-chat-id="thomas" class="chat-item w-full text-left px-lg py-md flex items-center gap-md bg-surface hover:bg-surface-container-low cursor-pointer">
+          <div role="img" aria-label="Thomas Bernard — hors ligne" class="relative inline-flex items-center justify-center w-11 h-11 rounded-full bg-secondary text-on-avatar shrink-0">
+            <span data-design-text-token="title-sm" class="font-title text-title-sm">TB</span>
+            <span class="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-status-offline border-2 border-surface"></span>
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center justify-between gap-sm">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface truncate">Thomas Bernard</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums shrink-0">Hier</span>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant truncate">Bien reçu.</p>
+          </div>
+        </button>
+
+      </nav>
+    </aside>
+
+    <!-- Zone de droite : conversation active ou écran vide -->
+    <main id="chat-panel" class="hidden md:flex flex-1 flex-col bg-chat-canvas min-w-0 min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+      <!-- État vide lorsqu'aucune conversation n'est sélectionnée -->
+      <div id="empty-state" hidden class="flex-1 flex items-center justify-center p-xl">
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Sélectionnez une conversation</p>
+      </div>
+
+      <!-- Conversation active -->
+      <div id="active-chat" class="flex-1 flex flex-col min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+        <!-- En-tête de la conversation -->
+        <header class="bg-surface-container-low px-lg py-md border-b border-outline-variant flex items-center justify-between gap-md shrink-0">
+          <div class="flex items-center gap-md min-w-0">
+            <button id="mobile-back-btn" type="button" aria-label="Retour à la liste des conversations" class="md:hidden inline-flex items-center justify-center w-9 h-9 rounded-full text-on-surface-variant hover:bg-surface-container cursor-pointer shrink-0">
+              <span class="material-symbols-outlined text-[22px]">arrow_back</span>
+            </button>
+
+            <div id="chat-header-avatar" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-avatar-group text-on-avatar shrink-0">
+              <span class="material-symbols-outlined text-[20px]">groups</span>
+            </div>
+
+            <div class="min-w-0">
+              <h1 id="chat-header-title" data-design-text-token="title-md" class="font-title text-title-md text-on-surface truncate">Discussion générale</h1>
+              <p id="chat-header-status" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">6 participants</p>
+            </div>
+          </div>
+        </header>
+
+        <!-- Liste des messages -->
+        <div id="messages-list" class="flex-1 overflow-y-auto px-lg md:px-2xl py-lg flex flex-col gap-sm">
+
+          <!-- Notification système centrée en jaune très pâle -->
+          <div class="self-center rounded bg-system-notice text-on-system-notice px-md py-xs text-center max-w-md my-xs border border-outline-variant">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm">L&#39;administrateur vient d&#39;ajouter Mamadou Diop à la plateforme. Bienvenue à lui !</span>
+          </div>
+
+          <!-- Message reçu (Discussion générale : nom expéditeur en couleur) -->
+          <div class="self-start bg-bubble-received text-on-bubble-received rounded px-md py-sm max-w-[85%] md:max-w-[65%] border border-outline-variant">
+            <p data-design-text-token="title-sm" class="font-title text-title-sm text-sender-b mb-xs">Claire Moreau</p>
+            <p data-design-text-token="body-md" class="font-body text-body-md">Bonjour à tous ! Bienvenue Mamadou dans l&#39;équipe.</p>
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums text-right mt-xs">23/12/2026 14:10</p>
+          </div>
+
+          <!-- Mon message (à droite, bulle verte clair) -->
+          <div class="self-end bg-bubble-sent text-on-bubble-sent rounded px-md py-sm max-w-[85%] md:max-w-[65%] border border-outline-variant">
+            <p data-design-text-token="body-md" class="font-body text-body-md">Bienvenue Mamadou ! N&#39;hésite pas si tu as des questions pour démarrer.</p>
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums text-right mt-xs">23/12/2026 14:15</p>
+          </div>
+
+          <!-- Message reçu -->
+          <div class="self-start bg-bubble-received text-on-bubble-received rounded px-md py-sm max-w-[85%] md:max-w-[65%] border border-outline-variant">
+            <p data-design-text-token="title-sm" class="font-title text-title-sm text-sender-a mb-xs">Mamadou Diop</p>
+            <p data-design-text-token="body-md" class="font-body text-body-md">Merci à toute l&#39;équipe ! Ravi de vous rejoindre.</p>
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums text-right mt-xs">23/12/2026 14:32</p>
+          </div>
+
+        </div>
+
+        <!-- Barre de saisie en bas -->
+        <form id="message-form" class="bg-surface-container-low px-lg py-md border-t border-outline-variant flex items-center gap-md shrink-0">
+          <!-- COMPONENT: input-field-message -->
+          <label data-component-id="input-field-message" data-component-type="input-field" data-component-variant="text" class="flex-1">
+            <span class="sr-only font-label text-label-sm" data-design-text-token="label-sm">Écrire un message</span>
+            <input id="message-input" type="text" placeholder="Écrire un message" class="w-full rounded-full border border-outline-variant bg-surface px-lg py-sm font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary">
+          </label>
+
+          <!-- COMPONENT: button-icon -->
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="submit" aria-label="Envoyer le message" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-primary hover:bg-primary-hover text-on-primary cursor-pointer shrink-0">
+            <span class="material-symbols-outlined text-[20px]">send</span>
+          </button>
+        </form>
+
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var conversations = {
+        general: {
+          title: 'Discussion générale',
+          status: '6 participants',
+          isGroup: true,
+          avatarBg: 'bg-avatar-group',
+          initials: '',
+          messages: [
+            { type: 'system', text: "L'administrateur vient d'ajouter Mamadou Diop à la plateforme. Bienvenue à lui !" },
+            { type: 'received', sender: 'Claire Moreau', senderColor: 'text-sender-b', text: "Bonjour à tous ! Bienvenue Mamadou dans l'équipe.", time: '23/12/2026 14:10' },
+            { type: 'sent', text: "Bienvenue Mamadou ! N'hésite pas si tu as des questions pour démarrer.", time: '23/12/2026 14:15' },
+            { type: 'received', sender: 'Mamadou Diop', senderColor: 'text-sender-a', text: "Merci à toute l'équipe ! Ravi de vous rejoindre.", time: '23/12/2026 14:32' }
+          ]
+        },
+        mamadou: {
+          title: 'Mamadou Diop',
+          status: 'en ligne',
+          isGroup: false,
+          avatarBg: 'bg-avatar-user-a',
+          initials: 'MD',
+          messages: [
+            { type: 'sent', text: 'Bonjour Mamadou, ton accès fonctionne bien ?', time: '23/12/2026 14:12' },
+            { type: 'received', text: 'Oui, tout est parfait ! On se voit à la réunion de 15h ?', time: '23/12/2026 14:18' }
+          ]
+        },
+        claire: {
+          title: 'Claire Moreau',
+          status: 'en ligne',
+          isGroup: false,
+          avatarBg: 'bg-avatar-user-b',
+          initials: 'CM',
+          messages: [
+            { type: 'received', text: "J'ai envoyé le compte rendu.", time: '23/12/2026 13:45' },
+            { type: 'sent', text: 'Merci Claire, je le consulte juste après.', time: '23/12/2026 13:50' }
+          ]
+        },
+        lucas: {
+          title: 'Lucas Petit',
+          status: 'hors ligne',
+          isGroup: false,
+          avatarBg: 'bg-avatar-user-c',
+          initials: 'LP',
+          messages: [
+            { type: 'sent', text: 'Peux-tu vérifier le planning de jeudi ?', time: '23/12/2026 11:05' },
+            { type: 'received', text: "D'accord, je regarde ça demain.", time: '23/12/2026 11:20' }
+          ]
+        },
+        nadia: {
+          title: 'Nadia Mansour',
+          status: 'en ligne',
+          isGroup: false,
+          avatarBg: 'bg-avatar-user-d',
+          initials: 'NM',
+          messages: [
+            { type: 'received', text: 'Parfait, merci beaucoup !', time: '22/12/2026 17:40' }
+          ]
+        },
+        thomas: {
+          title: 'Thomas Bernard',
+          status: 'hors ligne',
+          isGroup: false,
+          avatarBg: 'bg-secondary',
+          initials: 'TB',
+          messages: [
+            { type: 'received', text: 'Bien reçu.', time: '22/12/2026 16:15' }
+          ]
+        }
+      };
+
+      var activeChatId = 'general';
+      var sidebar = document.getElementById('sidebar-panel');
+      var chatPanel = document.getElementById('chat-panel');
+      var emptyState = document.getElementById('empty-state');
+      var activeChat = document.getElementById('active-chat');
+      var headerAvatar = document.getElementById('chat-header-avatar');
+      var headerTitle = document.getElementById('chat-header-title');
+      var headerStatus = document.getElementById('chat-header-status');
+      var messagesList = document.getElementById('messages-list');
+      var messageForm = document.getElementById('message-form');
+      var messageInput = document.getElementById('message-input');
+      var menuBtn = document.getElementById('user-menu-btn');
+      var menuDropdown = document.getElementById('user-menu-dropdown');
+      var mobileBackBtn = document.getElementById('mobile-back-btn');
+
+      function renderMessages(chat) {
+        messagesList.innerHTML = '';
+        chat.messages.forEach(function (msg) {
+          if (msg.type === 'system') {
+            var sys = document.createElement('div');
+            sys.className = 'self-center rounded bg-system-notice text-on-system-notice px-md py-xs text-center max-w-md my-xs border border-outline-variant';
+            sys.innerHTML = '<span data-design-text-token="body-sm" class="font-body text-body-sm"></span>';
+            sys.querySelector('span').textContent = msg.text;
+            messagesList.appendChild(sys);
+          } else {
+            var bubble = document.createElement('div');
+            var isSent = msg.type === 'sent';
+            bubble.className = (isSent ? 'self-end bg-bubble-sent text-on-bubble-sent' : 'self-start bg-bubble-received text-on-bubble-received') + ' rounded px-md py-sm max-w-[85%] md:max-w-[65%] border border-outline-variant';
+            if (!isSent && chat.isGroup && msg.sender) {
+              var senderEl = document.createElement('p');
+              senderEl.setAttribute('data-design-text-token', 'title-sm');
+              senderEl.className = 'font-title text-title-sm mb-xs ' + (msg.senderColor || 'text-primary');
+              senderEl.textContent = msg.sender;
+              bubble.appendChild(senderEl);
+            }
+            var bodyEl = document.createElement('p');
+            bodyEl.setAttribute('data-design-text-token', 'body-md');
+            bodyEl.className = 'font-body text-body-md';
+            bodyEl.textContent = msg.text;
+            bubble.appendChild(bodyEl);
+
+            var timeEl = document.createElement('p');
+            timeEl.setAttribute('data-design-text-token', 'label-sm');
+            timeEl.className = 'font-label text-label-sm text-on-surface-variant tabular-nums text-right mt-xs';
+            timeEl.textContent = msg.time;
+            bubble.appendChild(timeEl);
+
+            messagesList.appendChild(bubble);
+          }
+        });
+      }
+
+      function selectChat(id) {
+        activeChatId = id;
+        var chat = conversations[id];
+        if (!chat) return;
+
+        emptyState.hidden = true;
+        activeChat.hidden = false;
+
+        headerTitle.textContent = chat.title;
+        headerStatus.textContent = chat.status;
+        headerAvatar.className = 'inline-flex items-center justify-center w-10 h-10 rounded-full text-on-avatar shrink-0 ' + chat.avatarBg;
+        if (chat.isGroup) {
+          headerAvatar.innerHTML = '<span class="material-symbols-outlined text-[20px]">groups</span>';
+        } else {
+          headerAvatar.innerHTML = '<span data-design-text-token="title-sm" class="font-title text-title-sm">' + chat.initials + '</span>';
+        }
+
+        document.querySelectorAll('.chat-item').forEach(function (btn) {
+          var selected = btn.getAttribute('data-chat-id') === id;
+          btn.classList.toggle('bg-surface-container-low', selected);
+          btn.classList.toggle('bg-surface', !selected);
+        });
+
+        renderMessages(chat);
+
+        sidebar.classList.add('hidden', 'md:flex');
+        chatPanel.classList.remove('hidden');
+        chatPanel.classList.add('flex');
+      }
+
+      document.querySelectorAll('.chat-item').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          selectChat(btn.getAttribute('data-chat-id'));
+        });
+      });
+
+      mobileBackBtn.addEventListener('click', function () {
+        chatPanel.classList.add('hidden');
+        chatPanel.classList.remove('flex');
+        sidebar.classList.remove('hidden');
+      });
+
+      menuBtn.addEventListener('click', function () {
+        var open = !menuDropdown.hidden;
+        menuDropdown.hidden = open;
+        menuBtn.setAttribute('aria-expanded', String(!open));
+      });
+
+      menuDropdown.addEventListener('click', function (e) {
+        var btn = e.target.closest('button[data-action]');
+        if (!btn) return;
+        menuDropdown.hidden = true;
+        menuBtn.setAttribute('aria-expanded', 'false');
+        if (btn.getAttribute('data-action') === 'close-chat') {
+          activeChatId = null;
+          activeChat.hidden = true;
+          emptyState.hidden = false;
+          document.querySelectorAll('.chat-item').forEach(function (item) {
+            item.classList.remove('bg-surface-container-low');
+            item.classList.add('bg-surface');
+          });
+        }
+      });
+
+      messageForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var text = messageInput.value.trim();
+        if (!text || !activeChatId) return;
+        conversations[activeChatId].messages.push({
+          type: 'sent',
+          text: text,
+          time: '23/12/2026 14:35'
+        });
+        messageInput.value = '';
+        renderMessages(conversations[activeChatId]);
+      });
+    })();
+  </script>
+
+
+
+</body></html>

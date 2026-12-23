@@ -1,1 +1,86 @@
-<%-- TODO: page de connexion (formulaire email/mot de passe, lien vers l'inscription) --%>
+<%# Page 1 — Connexion (reproduction fidèle de la maquette Stitch 1._connexion) %>
+<%- include('partials/head', { title: 'Connexion', bodyClass: 'auth-page' }) %>
+
+<div class="auth-page__band" aria-hidden="true"></div>
+
+<main class="auth-page__main">
+  <section class="auth-card" aria-label="Connexion à FilDirect">
+    <header class="auth-card__header">
+      <div class="auth-card__icon" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+          <path d="M8 9h8M8 13h5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <h1 class="auth-card__title">FilDirect</h1>
+      <p class="auth-card__subtitle">Messagerie interne</p>
+    </header>
+
+    <% if (typeof notice !== 'undefined' && notice) { %>
+      <div class="alert alert--info" role="status"><%= notice %></div>
+    <% } %>
+
+    <form action="/login" method="POST" class="form js-login-form" novalidate>
+      <div class="field">
+        <label for="username" class="field__label">Identifiant</label>
+        <input
+          type="text"
+          id="username"
+          name="username"
+          class="field__input"
+          placeholder="Votre identifiant"
+          value="<%= typeof formUsername !== 'undefined' ? formUsername : '' %>"
+          autocomplete="username"
+          required
+          autofocus
+        >
+        <p class="field__error is-hidden js-field-error" data-for="username"></p>
+      </div>
+
+      <div class="field">
+        <label for="password" class="field__label">Mot de passe</label>
+        <div class="input-group">
+          <input
+            type="password"
+            id="password"
+            name="password"
+            class="field__input"
+            placeholder="Votre mot de passe"
+            autocomplete="current-password"
+            required
+          >
+          <button
+            type="button"
+            class="input-group__btn js-toggle-password"
+            data-target="password"
+            aria-label="Afficher le mot de passe"
+            aria-pressed="false"
+          >
+            Afficher
+          </button>
+        </div>
+        <p class="field__error is-hidden js-field-error" data-for="password"></p>
+      </div>
+
+      <% if (typeof error !== 'undefined' && error) { %>
+        <p class="field__error" role="alert"><%= error %></p>
+      <% } %>
+
+      <button type="submit" class="btn btn--primary btn--block js-submit-btn">
+        <span class="js-submit-label">Se connecter</span>
+      </button>
+    </form>
+
+    <% if (typeof isPreviewMode !== 'undefined' && isPreviewMode) { %>
+      <div class="auth-preview-links">
+        <p class="auth-preview-links__label">Accès rapide (prévisualisation UI)</p>
+        <div class="auth-preview-links__row">
+          <a href="/chat" class="btn btn--outline btn--sm">Messagerie</a>
+          <a href="/admin/users" class="btn btn--outline btn--sm">Administration</a>
+        </div>
+      </div>
+    <% } %>
+  </section>
+</main>
+
+<%- include('partials/scripts', { extraScripts: ['/js/auth.js'] }) %>

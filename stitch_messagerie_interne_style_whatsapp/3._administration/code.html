@@ -1,0 +1,370 @@
+<!DOCTYPE html><html lang="fr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Administration — FilDirect</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#008069',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#006B58',
+        'secondary': '#42655A',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#C4EBDD',
+        'on-secondary-container': '#00382C',
+        'surface': '#FFFFFF',
+        'on-surface': '#111B21',
+        'surface-container-low': '#F0F2F5',
+        'surface-container': '#E9EDEF',
+        'surface-container-high': '#DFE4E0',
+        'on-surface-variant': '#54656F',
+        'outline': '#8696A0',
+        'outline-variant': '#E9EDEF',
+        'chat-canvas': '#EFEAE2',
+        'bubble-sent': '#D9FDD3',
+        'on-bubble-sent': '#111B21',
+        'bubble-received': '#FFFFFF',
+        'on-bubble-received': '#111B21',
+        'system-notice': '#FFEECD',
+        'on-system-notice': '#54656F',
+        'status-online': '#25D366',
+        'status-offline': '#8696A0',
+        'avatar-group': '#008069',
+        'avatar-user-a': '#027EB5',
+        'avatar-user-b': '#8E4232',
+        'avatar-user-c': '#6C4AB6',
+        'avatar-user-d': '#2B6CB0',
+        'on-avatar': '#FFFFFF',
+        'sender-a': '#027EB5',
+        'sender-b': '#8E4232',
+        'sender-c': '#6C4AB6',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+      },
+      fontFamily: {
+        'headline': ['"Archivo"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['15px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'instant': '0ms',
+      },
+      transitionDelay: {
+        'instant': '0ms',
+      },
+      transitionTimingFunction: {
+        'instant': 'linear',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface-container-low text-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex flex-col bg-surface-container-low" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- En-tête -->
+    <header class="bg-surface border-b border-outline-variant px-lg md:px-2xl py-md flex flex-wrap items-center justify-between gap-md">
+      <div class="flex flex-wrap items-center gap-lg">
+        <a href="#messagerie" class="inline-flex items-center gap-xs font-label text-label-lg text-primary hover:underline">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+          <span data-design-text-token="label-lg">Retour à la messagerie</span>
+        </a>
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Administration</h1>
+      </div>
+
+      <!-- COMPONENT: button-with-icon -->
+      <button id="add-user-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-sm rounded bg-primary hover:bg-primary-hover text-on-primary px-lg py-sm font-label text-label-lg cursor-pointer">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">person_add</span>
+        <span data-design-text-token="label-lg">Ajouter un utilisateur</span>
+      </button>
+    </header>
+
+    <!-- Tableau des utilisateurs -->
+    <main class="flex-1 px-lg md:px-2xl py-xl max-w-6xl w-full mx-auto">
+      <!-- COMPONENT: table-standard -->
+      <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full overflow-x-auto rounded border border-outline-variant bg-surface">
+        <table class="w-full border-collapse text-left">
+          <thead class="bg-surface-container-low border-b border-outline-variant">
+            <tr>
+              <th scope="col" class="px-lg py-md">
+                <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface-variant">Nom</span>
+              </th>
+              <th scope="col" class="px-lg py-md">
+                <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface-variant">Prénom</span>
+              </th>
+              <th scope="col" class="px-lg py-md">
+                <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface-variant">Identifiant</span>
+              </th>
+              <th scope="col" class="px-lg py-md">
+                <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface-variant">Rôle</span>
+              </th>
+              <th scope="col" class="px-lg py-md">
+                <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface-variant">Statut</span>
+              </th>
+              <th scope="col" class="px-lg py-md text-right">
+                <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface-variant">Actions</span>
+              </th>
+            </tr>
+          </thead>
+          <tbody id="users-tbody" class="divide-y divide-outline-variant">
+          </tbody>
+        </table>
+      </div>
+    </main>
+
+  </div>
+
+  <!-- Modale Ajouter / Modifier un utilisateur -->
+  <!-- COMPONENT: modal-standard -->
+  <dialog id="user-modal" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="user-modal-title" class="rounded-md border border-outline-variant bg-surface p-0 w-full max-w-md shadow-sm backdrop:bg-on-surface/40">
+    <header class="flex items-center justify-between border-b border-outline-variant px-xl py-lg">
+      <h2 id="user-modal-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Ajouter un utilisateur</h2>
+      <button id="user-modal-close" type="button" aria-label="Fermer" class="inline-flex items-center justify-center w-8 h-8 rounded-full text-on-surface-variant hover:bg-surface-container-low cursor-pointer">
+        <span class="material-symbols-outlined text-[20px]">close</span>
+      </button>
+    </header>
+
+    <form id="user-form" class="px-xl py-lg flex flex-col gap-md">
+      <label class="flex flex-col gap-xs">
+        <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Nom</span>
+        <input id="field-nom" type="text" required class="w-full rounded border border-outline bg-surface px-md py-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+      </label>
+
+      <label class="flex flex-col gap-xs">
+        <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Prénom</span>
+        <input id="field-prenom" type="text" required class="w-full rounded border border-outline bg-surface px-md py-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+      </label>
+
+      <label class="flex flex-col gap-xs">
+        <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Identifiant</span>
+        <input id="field-identifiant" type="text" required class="w-full rounded border border-outline bg-surface px-md py-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+      </label>
+
+      <label class="flex flex-col gap-xs">
+        <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Mot de passe</span>
+        <input id="field-password" type="password" required class="w-full rounded border border-outline bg-surface px-md py-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+      </label>
+
+      <label class="flex flex-col gap-xs">
+        <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Rôle</span>
+        <select id="field-role" class="w-full rounded border border-outline bg-surface px-md py-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+          <option value="Utilisateur">Utilisateur</option>
+          <option value="Administrateur">Administrateur</option>
+        </select>
+      </label>
+
+      <footer class="flex items-center justify-end gap-sm pt-md border-t border-outline-variant mt-sm">
+        <button id="user-modal-cancel" type="button" class="rounded border border-outline-variant bg-surface px-lg py-sm font-label text-label-lg text-on-surface cursor-pointer">
+          <span data-design-text-token="label-lg">Annuler</span>
+        </button>
+        <button type="submit" class="rounded bg-primary hover:bg-primary-hover px-lg py-sm font-label text-label-lg text-on-primary cursor-pointer">
+          <span data-design-text-token="label-lg">Enregistrer</span>
+        </button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- Modale de confirmation de suppression -->
+  <!-- COMPONENT: modal-alert -->
+  <dialog id="delete-modal" role="alertdialog" data-component-id="modal-alert" data-component-type="modal" data-component-variant="alert" aria-labelledby="delete-modal-title" aria-describedby="delete-modal-body" class="rounded-md border border-outline-variant bg-surface p-0 w-full max-w-sm shadow-sm backdrop:bg-on-surface/40">
+    <header class="px-xl pt-xl pb-sm">
+      <h2 id="delete-modal-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Supprimer l&#39;utilisateur ?</h2>
+    </header>
+
+    <div id="delete-modal-body" class="px-xl pb-lg">
+      <p id="delete-modal-text" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+        Cette action est définitive. Le compte sera supprimé.
+      </p>
+    </div>
+
+    <footer class="flex items-center justify-end gap-sm border-t border-outline-variant px-xl py-md bg-surface-container-low">
+      <button id="delete-modal-cancel" type="button" class="rounded border border-outline-variant bg-surface px-lg py-sm font-label text-label-lg text-on-surface cursor-pointer">
+        <span data-design-text-token="label-lg">Annuler</span>
+      </button>
+      <button id="delete-modal-confirm" type="button" class="rounded bg-error px-lg py-sm font-label text-label-lg text-on-error cursor-pointer">
+        <span data-design-text-token="label-lg">Supprimer</span>
+      </button>
+    </footer>
+  </dialog>
+
+  <script>
+    (function () {
+      var users = [
+        { id: 1, nom: 'Benali', prenom: 'Karim', identifiant: 'k.benali', role: 'Administrateur', actif: true },
+        { id: 2, nom: 'Diop', prenom: 'Mamadou', identifiant: 'm.diop', role: 'Utilisateur', actif: true },
+        { id: 3, nom: 'Moreau', prenom: 'Claire', identifiant: 'c.moreau', role: 'Utilisateur', actif: true },
+        { id: 4, nom: 'Petit', prenom: 'Lucas', identifiant: 'l.petit', role: 'Utilisateur', actif: true },
+        { id: 5, nom: 'Mansour', prenom: 'Nadia', identifiant: 'n.mansour', role: 'Utilisateur', actif: true },
+        { id: 6, nom: 'Bernard', prenom: 'Thomas', identifiant: 't.bernard', role: 'Utilisateur', actif: false }
+      ];
+
+      var tbody = document.getElementById('users-tbody');
+      var userModal = document.getElementById('user-modal');
+      var userModalTitle = document.getElementById('user-modal-title');
+      var userForm = document.getElementById('user-form');
+      var fieldNom = document.getElementById('field-nom');
+      var fieldPrenom = document.getElementById('field-prenom');
+      var fieldIdentifiant = document.getElementById('field-identifiant');
+      var fieldPassword = document.getElementById('field-password');
+      var fieldRole = document.getElementById('field-role');
+
+      var deleteModal = document.getElementById('delete-modal');
+      var deleteModalText = document.getElementById('delete-modal-text');
+
+      var editingId = null;
+      var deletingId = null;
+
+      function renderTable() {
+        tbody.innerHTML = '';
+        users.forEach(function (u) {
+          var tr = document.createElement('tr');
+          tr.className = 'hover:bg-surface-container-low';
+
+          var statusBadge = u.actif
+            ? '<span data-design-text-token="label-sm" class="inline-flex items-center rounded-full bg-secondary-container text-on-secondary-container px-sm py-xs font-label text-label-sm">Actif</span>'
+            : '<span data-design-text-token="label-sm" class="inline-flex items-center rounded-full bg-surface-container text-on-surface-variant px-sm py-xs font-label text-label-sm">Désactivé</span>';
+
+          var toggleLabel = u.actif ? 'Désactiver' : 'Activer';
+
+          tr.innerHTML =
+            '<td class="px-lg py-md whitespace-nowrap"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">' + u.nom + '</span></td>' +
+            '<td class="px-lg py-md whitespace-nowrap"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">' + u.prenom + '</span></td>' +
+            '<td class="px-lg py-md whitespace-nowrap"><span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">' + u.identifiant + '</span></td>' +
+            '<td class="px-lg py-md whitespace-nowrap"><span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">' + u.role + '</span></td>' +
+            '<td class="px-lg py-md whitespace-nowrap">' + statusBadge + '</td>' +
+            '<td class="px-lg py-md text-right whitespace-nowrap">' +
+              '<div class="inline-flex items-center gap-xs">' +
+                '<button type="button" data-action="edit" data-id="' + u.id + '" class="rounded border border-outline-variant bg-surface hover:bg-surface-container-low px-sm py-xs font-label text-label-sm text-on-surface cursor-pointer">Modifier</button>' +
+                '<button type="button" data-action="toggle" data-id="' + u.id + '" class="rounded border border-outline-variant bg-surface hover:bg-surface-container-low px-sm py-xs font-label text-label-sm text-on-surface-variant cursor-pointer">' + toggleLabel + '</button>' +
+                '<button type="button" data-action="delete" data-id="' + u.id + '" class="rounded border border-outline-variant bg-surface hover:bg-error-container px-sm py-xs font-label text-label-sm text-error cursor-pointer">Supprimer</button>' +
+              '</div>' +
+            '</td>';
+
+          tbody.appendChild(tr);
+        });
+      }
+
+      document.getElementById('add-user-btn').addEventListener('click', function () {
+        editingId = null;
+        userModalTitle.textContent = 'Ajouter un utilisateur';
+        fieldNom.value = '';
+        fieldPrenom.value = '';
+        fieldIdentifiant.value = '';
+        fieldPassword.value = '';
+        fieldPassword.required = true;
+        fieldRole.value = 'Utilisateur';
+        userModal.showModal();
+      });
+
+      document.getElementById('user-modal-close').addEventListener('click', function () { userModal.close(); });
+      document.getElementById('user-modal-cancel').addEventListener('click', function () { userModal.close(); });
+
+      userForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (editingId !== null) {
+          var target = users.find(function (u) { return u.id === editingId; });
+          if (target) {
+            target.nom = fieldNom.value.trim();
+            target.prenom = fieldPrenom.value.trim();
+            target.identifiant = fieldIdentifiant.value.trim();
+            target.role = fieldRole.value;
+          }
+        } else {
+          users.push({
+            id: Date.now(),
+            nom: fieldNom.value.trim(),
+            prenom: fieldPrenom.value.trim(),
+            identifiant: fieldIdentifiant.value.trim(),
+            role: fieldRole.value,
+            actif: true
+          });
+        }
+        userModal.close();
+        renderTable();
+      });
+
+      tbody.addEventListener('click', function (e) {
+        var btn = e.target.closest('button[data-action]');
+        if (!btn) return;
+        var id = Number(btn.getAttribute('data-id'));
+        var action = btn.getAttribute('data-action');
+        var user = users.find(function (u) { return u.id === id; });
+        if (!user) return;
+
+        if (action === 'edit') {
+          editingId = id;
+          userModalTitle.textContent = "Modifier l'utilisateur";
+          fieldNom.value = user.nom;
+          fieldPrenom.value = user.prenom;
+          fieldIdentifiant.value = user.identifiant;
+          fieldPassword.value = '';
+          fieldPassword.required = false;
+          fieldRole.value = user.role;
+          userModal.showModal();
+        } else if (action === 'toggle') {
+          user.actif = !user.actif;
+          renderTable();
+        } else if (action === 'delete') {
+          deletingId = id;
+          deleteModalText.textContent = 'Confirmez-vous la suppression de ' + user.prenom + ' ' + user.nom + ' ?';
+          deleteModal.showModal();
+        }
+      });
+
+      document.getElementById('delete-modal-cancel').addEventListener('click', function () {
+        deleteModal.close();
+      });
+
+      document.getElementById('delete-modal-confirm').addEventListener('click', function () {
+        users = users.filter(function (u) { return u.id !== deletingId; });
+        deleteModal.close();
+        renderTable();
+      });
+
+      renderTable();
+    })();
+  </script>
+
+
+
+</body></html>

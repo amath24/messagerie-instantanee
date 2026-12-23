@@ -1,0 +1,118 @@
+<%# Page 2 bis — Messagerie privée 1-à-1 (continuité exacte de la maquette Stitch) %>
+<%- include('partials/head', {
+  title: typeof recipient !== 'undefined' && recipient ? `${recipient.firstName} ${recipient.lastName}` : 'Messages privés',
+  bodyClass: 'page-chat',
+  extraStyles: ['/css/chat.css']
+}) %>
+
+<%
+  const target = typeof recipient !== 'undefined' && recipient ? recipient : null;
+  const dmMessages = typeof messages !== 'undefined' && Array.isArray(messages) ? messages : [];
+  const getInitials = (m) => `${(m.firstName || '?')[0]}${(m.lastName || '')[0] || ''}`.toUpperCase();
+%>
+
+<div class="chat-layout">
+  <%- include('partials/sidebar-members', {
+    channel: 'dm',
+    selectedUserId: target ? target.id : '',
+    members,
+    currentUser,
+    generalSummary
+  }) %>
+
+  <main class="chat-main" aria-label="Conversation privée">
+    <% if (!target) { %>
+      <%- include('partials/connection-banner', { isPreviewMode }) %>
+      <div class="chat-empty">
+        <p class="chat-empty__title">Sélectionnez une conversation</p>
+      </div>
+    <% } else { %>
+      <header class="chat-header">
+        <div class="chat-header__left">
+          <div class="avatar avatar--md avatar--<%= target.colorKey || 'a' %>" aria-hidden="true">
+            <%= getInitials(target) %>
+            <span
+              class="presence-dot <%= target.isOnline && target.isActive !== false ? 'presence-dot--online' : 'presence-dot--offline' %> js-presence-dot"
+              data-presence-user="<%= target.id %>"
+            ></span>
+          </div>
+          <div>
+            <h1 class="chat-header__title"><%= target.firstName %> <%= target.lastName %></h1>
+            <p class="chat-header__status js-presence-label" data-presence-label="<%= target.id %>">
+              <%= target.isActive === false ? 'Compte désactivé' : (target.isOnline ? 'En ligne' : 'Hors ligne') %>
+            </p>
+          </div>
+        </div>
+
+        <span class="conn-pill conn-pill--connecting js-conn-pill" role="status">
+          <span class="conn-pill__dot" aria-hidden="true"></span>
+          <span class="js-conn-pill-text">Initialisation…</span>
+        </span>
+      </header>
+
+      <%- include('partials/connection-banner', { isPreviewMode }) %>
+
+      <% if (target.isActive === false) { %>
+        <div class="status-banner status-banner--error" role="alert">
+          Ce compte est désactivé. L'envoi de nouveaux messages privés est suspendu.
+        </div>
+      <% } %>
+
+      <section
+        class="chat-feed js-chat-feed"
+        id="dm-feed"
+        data-scope="dm"
+        data-recipient-id="<%= target.id %>"
+        data-recipient-name="<%= target.firstName %> <%= target.lastName %>"
+        aria-label="Historique privé avec <%= target.firstName %> <%= target.lastName %>"
+        aria-live="polite"
+      >
+        <% if (dmMessages.length === 0) { %>
+          <div class="msg--system" role="status">
+            Début de votre échange privé avec <%= target.firstName %> <%= target.lastName %>. Seuls vous deux avez accès à cette discussion.
+          </div>
+        <% } else { %>
+          <% dmMessages.forEach((message) => { %>
+            <%- include('partials/message-item', { message, currentUser, showSenderName: false }) %>
+          <% }); %>
+        <% } %>
+      </section>
+
+      <div class="typing-row js-typing-indicator is-hidden" aria-live="polite">
+        <span class="js-typing-text"></span>
+      </div>
+
+      <footer class="composer">
+        <form class="composer__form js-dm-composer" action="/messages/<%= target.id %>" method="POST">
+          <input type="hidden" name="recipientId" value="<%= target.id %>">
+          <label for="dm-message-input" class="sr-only">Écrire un message</label>
+          <input
+            type="text"
+            id="dm-message-input"
+            name="content"
+            class="composer__input js-composer-input"
+            maxlength="2000"
+            placeholder="<%= target.isActive === false ? 'Compte désactivé — envoi impossible' : 'Écrire un message' %>"
+            autocomplete="off"
+            <%= target.isActive === false ? 'disabled' : '' %>
+            required
+          >
+          <button
+            type="submit"
+            class="btn-icon btn-icon--primary"
+            aria-label="Envoyer le message"
+            <%= target.isActive === false ? 'disabled' : '' %>
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="22" y1="2" x2="11" y2="13"/>
+              <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+            </svg>
+          </button>
+        </form>
+        <p class="composer__error is-hidden js-composer-error" role="alert"></p>
+      </footer>
+    <% } %>
+  </main>
+</div>
+
+<%- include('partials/scripts', { extraScripts: ['/js/messages.js'] }) %>

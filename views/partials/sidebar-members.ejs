@@ -1,0 +1,101 @@
+<%# Panneau gauche style WhatsApp Web (exact Stitch) : profil connecté, menu ⋮, Discussion générale épinglée & membres %>
+<%
+  const me = typeof currentUser !== 'undefined' && currentUser ? currentUser : { id: '', firstName: 'Membre', lastName: '', role: 'member' };
+  const myInitials = `${(me.firstName || '?')[0]}${(me.lastName || '')[0] || ''}`.toUpperCase();
+  const isAdmin = me.role === 'admin';
+  const allMembers = typeof members !== 'undefined' && Array.isArray(members) ? members : [];
+  const contacts = allMembers.filter((m) => String(m.id) !== String(me.id));
+  const activeChannel = typeof channel !== 'undefined' ? channel : 'general';
+  const activeRecipient = typeof selectedUserId !== 'undefined' ? String(selectedUserId) : '';
+  const generalMeta = typeof generalSummary !== 'undefined' && generalSummary ? generalSummary : { preview: 'Ouvrir le salon commun', time: '' };
+  const getInitials = (m) => `${(m.firstName || '?')[0]}${(m.lastName || '')[0] || ''}`.toUpperCase();
+%>
+<aside class="sidebar" aria-label="Conversations">
+  <header class="sidebar__header">
+    <div class="sidebar__me">
+      <div class="avatar avatar--md avatar--group" aria-hidden="true"><%= myInitials %></div>
+      <div class="sidebar__me-info">
+        <p class="sidebar__me-name"><%= me.firstName %> <%= me.lastName %></p>
+        <p class="sidebar__me-status">En ligne</p>
+      </div>
+    </div>
+
+    <div class="menu-wrap">
+      <button
+        type="button"
+        class="btn-icon js-menu-toggle"
+        aria-label="Menu utilisateur"
+        aria-expanded="false"
+        aria-controls="user-menu-dropdown"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <circle cx="12" cy="5" r="2"/>
+          <circle cx="12" cy="12" r="2"/>
+          <circle cx="12" cy="19" r="2"/>
+        </svg>
+      </button>
+
+      <nav id="user-menu-dropdown" class="dropdown-menu is-hidden js-menu-dropdown" aria-label="Actions du compte">
+        <% if (isAdmin) { %>
+          <a href="/admin/users" class="dropdown-menu__item">Administration</a>
+        <% } %>
+        <a href="/profile" class="dropdown-menu__item">Mon profil</a>
+        <a href="/messages" class="dropdown-menu__item">Fermer la discussion</a>
+        <form action="/logout" method="POST" class="dropdown-menu__form">
+          <button type="submit" class="dropdown-menu__item dropdown-menu__item--danger">Déconnexion</button>
+        </form>
+      </nav>
+    </div>
+  </header>
+
+  <nav class="chat-list" aria-label="Liste des discussions">
+    <a href="/chat" class="chat-item <%= activeChannel === 'general' ? 'is-active' : '' %>">
+      <div class="avatar avatar--lg avatar--group" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+          <circle cx="9" cy="7" r="4"/>
+          <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+          <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+        </svg>
+      </div>
+      <div class="chat-item__body">
+        <div class="chat-item__top">
+          <span class="chat-item__name">Discussion générale</span>
+          <span class="chat-item__time"><%= generalMeta.time %></span>
+        </div>
+        <div class="chat-item__bottom">
+          <p class="chat-item__preview"><%= generalMeta.preview %></p>
+          <svg class="chat-item__pin" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Épinglée">
+            <path d="M12 17v5"/>
+            <path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/>
+          </svg>
+        </div>
+      </div>
+    </a>
+
+    <% contacts.forEach((member) => { %>
+      <a
+        href="/messages/<%= member.id %>"
+        class="chat-item <%= activeRecipient === String(member.id) ? 'is-active' : '' %>"
+        data-member-id="<%= member.id %>"
+      >
+        <div class="avatar avatar--lg avatar--<%= member.colorKey || 'a' %>" aria-hidden="true">
+          <%= getInitials(member) %>
+          <span
+            class="presence-dot <%= member.isOnline && member.isActive !== false ? 'presence-dot--online' : 'presence-dot--offline' %> js-presence-dot"
+            data-presence-user="<%= member.id %>"
+          ></span>
+        </div>
+        <div class="chat-item__body">
+          <div class="chat-item__top">
+            <span class="chat-item__name"><%= member.firstName %> <%= member.lastName %></span>
+            <span class="chat-item__time"><%= member.lastMessageTime || '' %></span>
+          </div>
+          <div class="chat-item__bottom">
+            <p class="chat-item__preview"><%= member.lastMessagePreview || (member.isOnline ? 'En ligne' : 'Hors ligne') %></p>
+          </div>
+        </div>
+      </a>
+    <% }); %>
+  </nav>
+</aside>

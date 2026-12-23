@@ -1,0 +1,16 @@
+<%# Page d'erreur 403 — Accès refusé %>
+<%- include('../partials/head', { title: 'Accès refusé', bodyClass: 'page-shell' }) %>
+<main class="error-main">
+  <section class="error-card">
+    <span class="badge badge--inactive">Erreur 403</span>
+    <h1 class="error-card__title">Accès refusé</h1>
+    <p class="error-card__text">
+      <%= typeof message !== 'undefined' && message ? message : "Vous n'avez pas les droits nécessaires pour accéder à cette page." %>
+    </p>
+    <div class="error-card__actions">
+      <a href="/chat" class="btn btn--primary">Retour à la messagerie</a>
+      <a href="/login" class="btn btn--outline">Connexion</a>
+    </div>
+  </section>
+</main>
+<%- include('../partials/scripts') %>

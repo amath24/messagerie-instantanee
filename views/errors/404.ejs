@@ -1,0 +1,14 @@
+<%# Page d'erreur 404 — Page introuvable %>
+<%- include('../partials/head', { title: 'Page introuvable', bodyClass: 'page-shell' }) %>
+<main class="error-main">
+  <section class="error-card">
+    <span class="badge badge--inactive">Erreur 404</span>
+    <h1 class="error-card__title">Page introuvable</h1>
+    <p class="error-card__text">L'adresse demandée n'existe pas ou a été déplacée.</p>
+    <div class="error-card__actions">
+      <a href="/chat" class="btn btn--primary">Retour à la messagerie</a>
+      <a href="/" class="btn btn--outline">Accueil</a>
+    </div>
+  </section>
+</main>
+<%- include('../partials/scripts') %>

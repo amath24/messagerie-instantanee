@@ -1,0 +1,94 @@
+/* ==========================================================================
+   FilDirect — Design Tokens (exact Stitch design system)
+   Source : stitch_messagerie_interne_style_whatsapp/messagerie_interne_design_system.md
+   Référence équipe : agents/color-code.md
+   ========================================================================== */
+
+:root {
+  /* Typographie (avec repli système local sans dépendance CDN obligatoire) */
+  --font-headline: 'Archivo', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+  --font-sans: 'Commissioner', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+  --font-mono: 'Spline Sans Mono', Consolas, 'Courier New', monospace;
+
+  /* Échelle typographique */
+  --text-xs: 0.75rem;      /* 12px - label-sm */
+  --text-sm: 0.8125rem;    /* 13px - body-sm */
+  --text-base: 0.875rem;   /* 14px - title-sm / label-lg */
+  --text-md: 0.9375rem;    /* 15px - body-md */
+  --text-title: 1rem;      /* 16px - title-md */
+  --text-lg: 1.125rem;     /* 18px - headline-md */
+  --text-xl: 1.375rem;     /* 22px - headline-lg */
+
+  /* Couleurs de marque */
+  --color-primary: #008069;
+  --color-on-primary: #ffffff;
+  --color-primary-hover: #006b58;
+  --color-secondary: #42655a;
+  --color-secondary-container: #c4ebdd;
+  --color-on-secondary-container: #00382c;
+
+  /* Surfaces plates */
+  --color-surface: #ffffff;
+  --color-on-surface: #111b21;
+  --color-surface-low: #f0f2f5;
+  --color-surface-container: #e9edef;
+  --color-surface-high: #dfe4e0;
+  --color-text-muted: #54656f;
+  --color-outline: #8696a0;
+  --color-border: #e9edef;
+
+  /* Zone de discussion style WhatsApp Web */
+  --chat-canvas: #efeae2;
+  --msg-sent-bg: #d9fdd3;
+  --msg-sent-text: #111b21;
+  --msg-received-bg: #ffffff;
+  --msg-received-text: #111b21;
+  --msg-system-bg: #ffeecd;
+  --msg-system-text: #54656f;
+
+  /* Présence & statuts */
+  --color-online: #25d366;
+  --color-offline: #8696a0;
+
+  /* Couleurs d'avatars & noms expéditeurs */
+  --avatar-group: #008069;
+  --avatar-a: #027eb5;
+  --avatar-b: #8e4232;
+  --avatar-c: #6c4ab6;
+  --avatar-d: #2b6cb0;
+  --avatar-e: #42655a;
+
+  /* Erreurs & alertes */
+  --color-error: #ba1a1a;
+  --color-on-error: #ffffff;
+  --color-error-container: #ffdad6;
+  --color-on-error-container: #93000a;
+
+  /* Espacements (pas de 4px) */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 12px;
+  --space-lg: 16px;
+  --space-xl: 24px;
+  --space-2xl: 32px;
+
+  /* Rayons */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-full: 9999px;
+
+  /* Ombres minimales (sans dégradé ni blur) */
+  --shadow-xs: 0 1px 2px rgba(17, 27, 33, 0.06);
+  --shadow-sm: 0 2px 8px rgba(17, 27, 33, 0.12);
+
+  /* Dimensions layout desktop */
+  --sidebar-width: 380px;
+  --header-height: 64px;
+
+  /* Couches */
+  --z-menu: 30;
+  --z-modal: 100;
+  --z-toast: 200;
+}
