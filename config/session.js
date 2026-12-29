@@ -1,16 +1,30 @@
-// TODO: configurer le middleware express-session (secret, cookie, store) et l'exporter.
-const bcrypt = require('bcryptjs'); // ou argon2
-const db = require('./db');
+/**
+ * Configuration du middleware express-session (partageable avec Socket.IO).
+ * @file config/session.js
+ * @security Cookie HttpOnly + SameSite=lax. Secret obligatoire en production.
+ */
+const session = require('express-session');
 
-const adminUsername = process.env.ADMIN_USERNAME || 'admin';
-const adminEmail = process.env.ADMIN_EMAIL || 'admin@local.test';
-const adminPassword = process.env.ADMIN_PASSWORD || 'ChangeMe123!';
+const isProduction = process.env.NODE_ENV === 'production';
+const secret = process.env.SESSION_SECRET;
 
-const existing = db.prepare('SELECT id FROM users WHERE username = ?').get(adminUsername);
-if (!existing) {
-  const passwordHash = bcrypt.hashSync(adminPassword, 10);
-  db.prepare(`
-    INSERT INTO users (full_name, username, email, password_hash, role, is_active)
-    VALUES (?, ?, ?, ?, 'admin', 1)
-  `).run('Administrateur', adminUsername, adminEmail, passwordHash);
+if (!secret || (isProduction && secret === 'change_me')) {
+  throw new Error(
+    'SESSION_SECRET manquant ou non sécurisé. Définissez une valeur forte dans .env.'
+  );
 }
+
+const sessionMiddleware = session({
+  name: 'fildirect.sid',
+  secret,
+  resave: false,
+  saveUninitialized: false,
+  cookie: {
+    httpOnly: true,
+    sameSite: 'lax',
+    secure: isProduction,
+    maxAge: 1000 * 60 * 60 * 8, // 8 heures
+  },
+});
+
+module.exports = sessionMiddleware;
