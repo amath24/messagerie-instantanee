@@ -1,8 +1,8 @@
-# FilDirect — Messagerie instantanée interne (Projet L2)
+# FilDirect — Messagerie interne temps réel (Projet L2)
 
-Application web desktop de messagerie instantanée temps réel réalisée avec **Node.js**, **Express 5**, **EJS 7**, **Socket.IO 4** et **SQLite (`better-sqlite3`)** dans le cadre du cursus **IDA (UNCHK)**.
+Application web desktop de messagerie instantanée temps réel réalisée avec **Node.js**, **Express 5**, **EJS 7**, **Socket.IO 4**, **express-session**, **bcryptjs** et **SQLite 3 (`better-sqlite3`)** dans le cadre du cursus **IDA (UNCHK)**.
 
-## Aperçu des 3 maquettes intégrées (Stitch)
+## Aperçu des 3 écrans principaux (maquettes Stitch)
 
 | 1. Connexion (`/login`) | 2. Messagerie (`/chat` & `/messages/:id`) | 3. Administration (`/admin/users`) |
 | :---: | :---: | :---: |
@@ -10,55 +10,106 @@ Application web desktop de messagerie instantanée temps réel réalisée avec *
 
 ---
 
-## Où on en est (État d'avancement)
+## Fonctionnalités implémentées
 
-### ✅ Fait (Front-end FilDirect & gouvernance)
-- **Intégration fidèle du design system Stitch** (`stitch_messagerie_interne_style_whatsapp/`) :
-  - Palette exacte **FilDirect** (`#008069` vert principal, `#EFEAE2` fond discussion, `#D9FDD3` bulle envoyée, `#FFFFFF` bulle reçue, `#FFEECD` notification système, `#25D366` / `#8696A0` présence).
-  - Interface plate, sobre, sans dégradé, sans `backdrop-blur`, sans animation superflue (`0ms`).
-  - Les 3 images Stitch sont copiées dans `public/images/mockups/` et affichées sur la page d'accueil (`/`) ainsi que dans ce `README.md`.
-- **Correction EJS 7** : remplacement des commentaires JSP invalides (`<%-- ... --%>`) par `<%# ... %>`.
-- **Partials EJS réutilisables** (`views/partials/`) : `head.ejs`, `sidebar-members.ejs` (en-tête utilisateur + menu `⋮` + *Discussion générale* épinglée + contacts), `message-item.ejs` (notif système `#FFEECD` vs bulles), `connection-banner.ejs`, `scripts.ejs`.
-- **Vues desktop complètes** (`views/`) :
-  - `index.ejs` — accueil avec galerie des 3 écrans Stitch
-  - `login.ejs` — connexion (bandeau vert `#008069`, carte centrée, identifiant + mot de passe)
-  - `chat.ejs` — *Discussion générale* temps réel (style WhatsApp Web 2 colonnes)
-  - `messages.ejs` — messagerie privée 1-à-1 + état vide *« Sélectionnez une conversation »*
-  - `admin/users.ejs` — tableau d'administration (`Nom`, `Prénom`, `Identifiant`, `Rôle`, `Statut`, `Actions` + filtres + modales ajouter / modifier / supprimer)
-  - `profile.ejs` — profil et changement de mot de passe
-  - `errors/403.ejs`, `errors/404.ejs`, `errors/500.ejs` — pages d'erreur
-- **CSS modulaire** (`public/css/`) : `tokens.css`, `style.css`, `chat.css`, `admin.css`.
-- **JS client modulaire & anti-XSS** (`public/js/`) : `app.js`, `auth.js`, `chat.js`, `messages.js`, `admin.js` (aucun `innerHTML` sur données utilisateur — `textContent` uniquement).
-- **Routes de prévisualisation UI** (`app.js`, `routes/auth.js`, `routes/chat.js`, `routes/admin.js`, `data/previewData.js`).
-- **Guides d'équipe & IA** :
-  - [AGENTS.md](AGENTS.md) — index racine
-  - [agents/color-code.md](agents/color-code.md) — conventions de nommage, couches, JSDoc, VS Code & tokens **FilDirect**
-  - [agents/git-guard.md](agents/git-guard.md) — garde-fou Git & checklist anti-hallucination IA
-
-### ⏳ Reste à faire (Backend & livrables)
-- [ ] Implémenter `db/schema.sql`, `db/init.js` (tables `users` avec `first_name`/`last_name`/`username`, `messages` + seed admin/membres) et `config/db.js`.
-- [ ] Configurer `config/session.js` et partager la session avec Socket.IO (`io.engine.use(...)`).
-- [ ] Implémenter `middlewares/requireAuth.js`, `middlewares/requireAdmin.js` et vérification `is_active`.
-- [ ] Implémenter `models/`, `services/` et `controllers/` (auth bcrypt, CRUD admin + notification système jaune dans *Discussion générale*, historique général & DM anti-IDOR).
-- [ ] Implémenter `sockets/index.js` (présence temps réel, `chat:general:*`, `dm:*`, déconnexion live des comptes désactivés).
-- [ ] Supprimer `data/previewData.js` une fois le backend branché.
-- [ ] Compléter le rapport final.
+- **Base de données SQLite 3 (`better-sqlite3`)** :
+  - Schéma relationnel `users` et `messages` ([db/schema.sql](db/schema.sql)) avec contraintes `CHECK`, clés étrangères et index.
+  - Script d'initialisation idempotent ([db/init.js](db/init.js)) avec création du compte administrateur et message système de bienvenue.
+- **Authentification & sécurité serveur** :
+  - Hachage des mots de passe avec `bcryptjs`.
+  - Sessions `express-session` (`HttpOnly`, `SameSite=Lax`, `secure` en production) partagées avec Socket.IO.
+  - Régénération de session après connexion (`req.session.regenerate()`) et message d'erreur générique anti-énumération.
+  - Middlewares `requireAuth` (révocation immédiate si compte désactivé/supprimé) et `requireAdmin` (`403` pour les non-admins).
+  - Protection XSS stricte : échappement EJS (`<%= %>`) et construction DOM via `textContent`.
+- **Discussion générale temps réel (`/chat`)** :
+  - Envoi/réception instantanés via Socket.IO sans rechargement, auteur, horodatage `DD/MM/YYYY HH:MM` et indicateur de frappe.
+  - Distinction visuelle stricte entre messages utilisateurs et notifications système centrées (`#FFEECD`).
+- **Messagerie privée 1-à-1 (`/messages` & `/messages/:userId`)** :
+  - Historique persistant symétrique et isolation stricte anti-IDOR (rooms Socket.IO `dm:<min>:<max>` et requêtes SQL scopées sur `req.user.id`).
+- **Présence temps réel** :
+  - Pastilles vert/gris mises à jour instantanément à chaque connexion/déconnexion (support multi-onglets).
+- **Espace d'administration (`/admin/users`)** :
+  - CRUD complet (ajouter, modifier, activer/désactiver, supprimer) avec protection contre l'auto-désactivation/auto-suppression.
+  - Notification système automatique dans la **Discussion générale** (ex. *« L'administrateur vient d'ajouter Mamadou Diop à la plateforme. Bienvenue à lui ! »*) diffusée en direct via Socket.IO.
+  - Déconnexion immédiate des sockets actives lors d'une désactivation ou suppression.
 
 ---
 
-## Démarrage rapide (mode prévisualisation UI)
+## Installation & démarrage rapide
 
+### 1. Installer les dépendances
 ```bash
 npm install
-npm run dev
 ```
 
-Puis ouvrir `http://localhost:3000` dans un navigateur desktop.
+### 2. Configurer l'environnement
+Copier `.env.example` en `.env` puis renseigner des valeurs fortes (ne jamais commiter `.env`) :
+```env
+PORT=3000
+SESSION_SECRET=une_longue_chaine_aleatoire
+DB_PATH=./data/messagerie.db
+ADMIN_FIRST_NAME=Admin
+ADMIN_LAST_NAME=FilDirect
+ADMIN_USERNAME=admin
+ADMIN_EMAIL=
+ADMIN_PASSWORD=un_mot_de_passe_fort_8_car_min
+```
 
-Pages disponibles :
-- `/` — Accueil & galerie des 3 écrans Stitch
-- `/login` — Connexion
-- `/chat` — Discussion générale
-- `/messages` et `/messages/2` — Messagerie privée
-- `/admin/users` — Administration des utilisateurs
-- `/profile` — Mon profil
+### 3. Initialiser la base SQLite (idempotent)
+```bash
+npm run db:init
+```
+
+### 4. Lancer l'application
+```bash
+npm run dev
+# ou en production :
+npm start
+```
+
+Ouvrir `http://localhost:3000/login` dans un navigateur desktop.
+
+---
+
+## Pages disponibles
+
+| URL | Accès | Rôle |
+| --- | --- | --- |
+| `/` | Public | Accueil & galerie des 3 maquettes Stitch |
+| `/login` | Public | Connexion |
+| `/chat` | Authentifié | Discussion générale temps réel |
+| `/messages` | Authentifié | Sélection d'une conversation privée |
+| `/messages/:userId` | Authentifié | Discussion privée 1-à-1 confidentielle |
+| `/profile` | Authentifié | Profil & changement de mot de passe |
+| `/admin/users` | Admin uniquement (`403` sinon) | Gestion CRUD des utilisateurs |
+
+---
+
+## Architecture du dépôt
+
+```text
+messagerie-instantanee/
+├── AGENTS.md                 # Guide d'entrée contributeurs & assistants IA
+├── agents/
+│   ├── color-code.md         # Conventions de nommage, couches, VS Code & tokens FilDirect
+│   └── git-guard.md          # Garde-fou Git & checklist anti-hallucination IA
+├── docs/
+│   └── TASKS.md              # Suivi des tâches en binôme (Amath & Taibou)
+├── app.js                    # Point d'entrée Express 5 + HTTP + Socket.IO
+├── config/                   # db.js (SQLite WAL) & session.js (express-session)
+├── db/                       # schema.sql & init.js (seed admin idempotent)
+├── middlewares/              # requireAuth.js & requireAdmin.js
+├── models/                   # userModel.js & messageModel.js
+├── controllers/              # authController.js, chatController.js & adminController.js
+├── routes/                   # auth.js, chat.js & admin.js
+├── sockets/                  # index.js (auth, présence, general, dm)
+├── views/                    # Templates EJS (pages, partials/, admin/, errors/)
+└── public/                   # css/ (tokens, style, chat, admin), js/, images/mockups/
+```
+
+## Documentation d'équipe
+
+- [Plan des tâches (Amath & Taibou)](docs/TASKS.md)
+- [Guide d'entrée IA & contributeurs](AGENTS.md)
+- [Coloration & lisibilité du code](agents/color-code.md)
+- [Garde-fou Git & IA](agents/git-guard.md)

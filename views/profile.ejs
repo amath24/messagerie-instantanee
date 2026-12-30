@@ -25,6 +25,13 @@
 <%- include('partials/connection-banner', { isPreviewMode }) %>
 
 <main class="profile-main">
+  <% if (typeof flashSuccess !== 'undefined' && flashSuccess) { %>
+    <div class="alert alert--success profile-alert" role="status"><%= flashSuccess %></div>
+  <% } %>
+  <% if (typeof flashError !== 'undefined' && flashError) { %>
+    <div class="alert alert--error profile-alert" role="alert"><%= flashError %></div>
+  <% } %>
+
   <section class="card">
     <div class="profile-header">
       <div class="avatar avatar--xl avatar--group" aria-hidden="true"><%= initials %></div>

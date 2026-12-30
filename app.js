@@ -5,6 +5,8 @@ const http = require('http');
 const { Server } = require('socket.io');
 const path = require('path');
 
+const sessionMiddleware = require('./config/session');
+const initSockets = require('./sockets');
 const authRoutes = require('./routes/auth');
 const chatRoutes = require('./routes/chat');
 const adminRoutes = require('./routes/admin');
@@ -22,21 +24,32 @@ app.use(express.urlencoded({ extended: false }));
 app.use(express.json());
 app.use(express.static(path.join(__dirname, 'public')));
 
-// TODO: brancher config/session.js et partager la session avec io.engine.use(...)
+// Session partagée Express + Socket.IO
+app.use(sessionMiddleware);
+io.engine.use(sessionMiddleware);
+
+// Temps réel Socket.IO (accessible depuis les contrôleurs via req.app.get('realtime'))
+const realtime = initSockets(io);
+app.set('realtime', realtime);
+
+app.use((req, res, next) => {
+  res.locals.currentUser = null;
+  next();
+});
 
 // Page d'accueil
 app.get('/', (req, res) => {
-  res.render('index', { title: 'Accueil', isPreviewMode: true });
+  res.render('index', { title: 'Accueil', isPreviewMode: false });
 });
 
-// Routes applicatives (actuellement en mode prévisualisation UI)
+// Routes applicatives
 app.use('/', authRoutes);
 app.use('/', chatRoutes);
 app.use('/admin', adminRoutes);
 
 // Gestion d'erreur 404 (compatible Express 5)
 app.use((req, res) => {
-  res.status(404).render('errors/404', { title: 'Page introuvable', isPreviewMode: true });
+  res.status(404).render('errors/404', { title: 'Page introuvable', isPreviewMode: false });
 });
 
 // Gestion d'erreur serveur 500
@@ -45,12 +58,10 @@ app.use((err, req, res, next) => {
   if (res.headersSent) return next(err);
   res.status(500).render('errors/500', {
     title: 'Erreur serveur',
-    isPreviewMode: true,
+    isPreviewMode: false,
     message: process.env.NODE_ENV === 'production' ? null : err.message,
   });
 });
-
-// TODO: brancher sockets/index.js une fois la session partagée configurée
 
 const PORT = process.env.PORT || 3000;
 
@@ -60,4 +71,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { app, server, io };
+module.exports = { app, server, io, realtime };

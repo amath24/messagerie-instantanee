@@ -1,39 +1,18 @@
 /**
- * Routes d'authentification et de profil (mode prévisualisation UI).
- * TODO: brancher controllers/authController.js, bcryptjs et express-session.
+ * Routes d'authentification et de profil (branchées sur SQLite + express-session + bcryptjs).
+ * @file routes/auth.js
  */
 const express = require('express');
-const preview = require('../data/previewData');
+const requireAuth = require('../middlewares/requireAuth');
+const authController = require('../controllers/authController');
 
 const router = express.Router();
 
-router.get('/login', (req, res) => {
-  res.render('login', {
-    title: 'Connexion',
-    isPreviewMode: true,
-    error: req.query.error || null,
-    notice: req.query.notice || null,
-    formUsername: '',
-  });
-});
+router.get('/login', authController.showLogin);
+router.post('/login', authController.login);
+router.post('/logout', authController.logout);
 
-router.post('/login', (req, res) => {
-  // TODO: valider les identifiants contre userModel + bcrypt.compare() + req.session.regenerate()
-  res.redirect('/chat');
-});
-
-router.post('/logout', (req, res) => {
-  // TODO: req.session.destroy() + suppression du cookie + déconnexion Socket.IO
-  res.redirect('/login?notice=Vous+%C3%AAtes+d%C3%A9connect%C3%A9.');
-});
-
-router.get('/profile', (req, res) => {
-  // TODO: protéger par middlewares/requireAuth.js
-  res.render('profile', {
-    title: 'Mon profil',
-    isPreviewMode: true,
-    currentUser: preview.currentUser,
-  });
-});
+router.get('/profile', requireAuth, authController.showProfile);
+router.post('/profile/password', requireAuth, authController.updatePassword);
 
 module.exports = router;
