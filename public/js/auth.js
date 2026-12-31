@@ -1,5 +1,5 @@
 /**
- * FilDirect — Interactions des formulaires de connexion et de profil
+ * Waxtaan — Interactions des formulaires de connexion et de profil
  * @file public/js/auth.js
  */
 (() => {
@@ -73,9 +73,9 @@
       }
       if (errorEl) errorEl.classList.add('is-hidden');
 
-      if (window.FilDirect && window.FilDirect.appMode === 'preview') {
+      if (window.Waxtaan && window.Waxtaan.appMode === 'preview') {
         event.preventDefault();
-        window.FilDirect.toast('Mode prévisualisation : branchez la base de données pour enregistrer.', 'warning');
+        window.Waxtaan.toast('Mode prévisualisation : branchez la base de données pour enregistrer.', 'warning');
       }
     });
   }

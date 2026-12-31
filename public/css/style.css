@@ -1,5 +1,5 @@
 /* ==========================================================================
-   FilDirect — Styles globaux plats, composants & pages Auth / Accueil / Erreurs
+   Waxtaan — Styles globaux plats, composants & pages Auth / Accueil / Erreurs
    Conforme au design system Stitch : zéro dégradé, zéro blur, transitions 0ms.
    ========================================================================== */
 
@@ -900,3 +900,63 @@ textarea {
 .toast--error { border-left-color: var(--color-error); }
 .toast--warning { border-left-color: #d97706; }
 .toast--success { border-left-color: var(--color-online); }
+
+/* ---------- Adaptation mobile basique (bonus 390px, desktop intact) ---------- */
+@media (max-width: 640px) {
+  .auth-page__band {
+    height: 112px;
+  }
+
+  .auth-page__main {
+    margin-top: -56px;
+    padding: 0 var(--space-md) var(--space-xl);
+  }
+
+  .auth-card {
+    padding: var(--space-lg);
+  }
+
+  .landing-band {
+    padding: 16px 16px 32px;
+  }
+
+  .landing-hero__title {
+    font-size: 1.55rem;
+  }
+
+  .landing-main {
+    padding: 20px 16px 36px;
+  }
+
+  .topbar {
+    padding: 12px 16px;
+  }
+
+  .topbar__title {
+    font-size: var(--text-lg);
+  }
+
+  .profile-main {
+    padding: 16px;
+  }
+
+  .card {
+    padding: var(--space-lg);
+  }
+
+  .modal__dialog,
+  .modal__dialog--sm {
+    max-width: calc(100vw - 24px);
+    margin: 0 12px;
+  }
+
+  .toast-stack {
+    right: 12px;
+    left: 12px;
+    bottom: 12px;
+  }
+
+  .toast {
+    max-width: 100%;
+  }
+}

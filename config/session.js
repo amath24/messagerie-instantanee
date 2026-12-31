@@ -15,7 +15,7 @@ if (!secret || (isProduction && secret === 'change_me')) {
 }
 
 const sessionMiddleware = session({
-  name: 'fildirect.sid',
+  name: 'waxtaan.sid',
   secret,
   resave: false,
   saveUninitialized: false,

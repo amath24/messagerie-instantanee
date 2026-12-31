@@ -1,7 +1,7 @@
 # AGENTS.md — Coloration & lisibilité du code en binôme
 
 > **Auteurs de référence** : Amath Alain Seck & coéquipière (binôme intégration front / code)  
-> **Design system de référence** : `FilDirect — Messagerie Interne` (`stitch_messagerie_interne_style_whatsapp/`)
+> **Design system de référence** : `Waxtaan — Messagerie Interne` (`stitch_messagerie_interne_style_whatsapp/`)
 
 ---
 
@@ -73,7 +73,7 @@
 
 ---
 
-## 5. Tokens CSS FilDirect (`public/css/tokens.css`)
+## 5. Tokens CSS Waxtaan (`public/css/tokens.css`)
 
 Toute nouvelle couleur **doit** utiliser une variable CSS de `public/css/tokens.css` (zéro dégradé, zéro `backdrop-blur`, transitions `0ms`) :
 

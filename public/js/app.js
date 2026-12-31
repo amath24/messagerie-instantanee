@@ -1,5 +1,5 @@
 /**
- * FilDirect — Utilitaires clients partagés, Socket.IO, présence, menu ⋮ & modales
+ * Waxtaan — Utilitaires clients partagés, Socket.IO, présence, menu ⋮ & modales
  * @file public/js/app.js
  * @security Aucune insertion innerHTML de données utilisateur (utiliser textContent).
  */
@@ -228,7 +228,7 @@
   initDropdownMenu();
   initModals();
 
-  window.FilDirect = {
+  window.Waxtaan = {
     appMode,
     currentUser,
     socket,

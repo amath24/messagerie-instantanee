@@ -11,7 +11,7 @@
   const getInitials = (m) => `${(m.firstName || '?')[0]}${(m.lastName || '')[0] || ''}`.toUpperCase();
 %>
 
-<div class="chat-layout">
+<div class="chat-layout <%= target ? 'chat-layout--active' : 'chat-layout--list' %>">
   <%- include('partials/sidebar-members', {
     channel: 'dm',
     selectedUserId: target ? target.id : '',
@@ -29,6 +29,12 @@
     <% } else { %>
       <header class="chat-header">
         <div class="chat-header__left">
+          <a href="/messages" class="btn-icon btn-icon--sm chat-back-btn" aria-label="Retour aux conversations">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="19" y1="12" x2="5" y2="12"/>
+              <polyline points="12 19 5 12 12 5"/>
+            </svg>
+          </a>
           <div class="avatar avatar--md avatar--<%= target.colorKey || 'a' %>" aria-hidden="true">
             <%= getInitials(target) %>
             <span

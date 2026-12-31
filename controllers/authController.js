@@ -89,13 +89,13 @@ async function login(req, res, next) {
 
 function logout(req, res, next) {
   if (!req.session) {
-    res.clearCookie('fildirect.sid');
+    res.clearCookie('waxtaan.sid');
     return res.redirect('/login?notice=Vous+%C3%AAtes+d%C3%A9connect%C3%A9.');
   }
 
   return req.session.destroy((err) => {
     if (err) return next(err);
-    res.clearCookie('fildirect.sid');
+    res.clearCookie('waxtaan.sid');
     return res.redirect('/login?notice=Vous+%C3%AAtes+d%C3%A9connect%C3%A9.');
   });
 }

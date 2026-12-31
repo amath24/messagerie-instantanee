@@ -1,5 +1,5 @@
 /* ==========================================================================
-   FilDirect — Page 3 Administration (exact Stitch)
+   Waxtaan — Page 3 Administration (exact Stitch)
    ========================================================================== */
 
 .admin-main {
@@ -101,4 +101,23 @@
 .inline-form {
   display: inline;
   margin: 0;
+}
+
+@media (max-width: 768px) {
+  .admin-main {
+    padding: var(--space-lg) var(--space-md);
+  }
+
+  .admin-toolbar__search {
+    min-width: 100%;
+    max-width: 100%;
+  }
+
+  .admin-toolbar__filters {
+    width: 100%;
+  }
+
+  .admin-toolbar__filters .field__select {
+    flex: 1;
+  }
 }

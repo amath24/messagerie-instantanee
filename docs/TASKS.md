@@ -1,4 +1,4 @@
-# Tâches du projet — FilDirect (Binôme)
+# Tâches du projet — Waxtaan (Binôme)
 
 Ce fichier sert à suivre **ce qui est fait**, **ce qu'il reste à faire** et **comment on se partage le travail à deux** jusqu'à la soutenance.
 
@@ -13,7 +13,7 @@ Ce fichier sert à suivre **ce qui est fait**, **ce qu'il reste à faire** et **
 | Connexion, comptes & sécurité serveur (`feat/auth-sessions`) | ✅ Fait & testé (10/10) |
 | Messages général/privé, admin CRUD & notif système | ✅ Fait & testé (11/11) |
 | Temps réel Socket.IO & présence multi-onglets | ✅ Fait & testé |
-| Recette visuelle navigateur, `README.md` final & rapport | ⏳ À faire |
+| Tests complets, `README.md`, fiche technique & rapport | ✅ Fait (reste merges PR & démo) |
 
 ---
 
@@ -57,7 +57,7 @@ Ce fichier sert à suivre **ce qui est fait**, **ce qu'il reste à faire** et **
   - pastille **en ligne / hors ligne** en direct (multi-onglets) ;
   - coupure immédiate d'un compte désactivé ou supprimé.
 - [x] 🟡 Enlever le mode prévisualisation (`isPreviewMode: false` et `data/previewData.js` supprimé).
-- [ ] 🟡 *(Bonus)* Adaptation mobile basique (`390px`) sur `/login`, `/chat`, `/messages` et `/admin/users`.
+- [x] 🟡 *(Bonus)* Adaptation mobile basique (`390px`) sur `/login`, `/chat`, `/messages` et `/admin/users` (bouton retour, bascule liste/conversation, modales & barre d'outils adaptées — desktop intact).
 
 ### Personne 2 (Taibou) — DB, auth, messages & admin
 - [x] **Étape DB & Session** *(fait sur `fix/db-session-config`)* : `.gitignore`, `db/schema.sql`, `config/db.js`, `db/init.js`, `config/session.js`, `.env.example`.
@@ -90,9 +90,9 @@ Ce fichier sert à suivre **ce qui est fait**, **ce qu'il reste à faire** et **
 
 ## 4. Livrables finaux (à partager)
 
-- [ ] 🟢 `README.md` mis à jour (installation, `npm run db:init`, lancement, comptes de test).
-- [ ] 🟢 Base propre avec `npm run db:init`.
-- [ ] 🟡 Rapport du projet (choix de SQLite, schéma des tables, sécurité, captures d'écran).
+- [x] 🟢 `README.md` mis à jour (installation, `npm run db:init`, lancement, comptes de test).
+- [x] 🟢 Base propre avec `npm run db:init`.
+- [x] 🟡 Rapport du projet ([docs/RAPPORT.md](RAPPORT.md)) et fiche technique ([docs/IMPLEMENTATION.md](IMPLEMENTATION.md)) rédigés — reste à ajouter les captures finales si souhaité.
 - [ ] 🟢 Scénario de démo répété une fois en entier avant le jour J.
 
 ---

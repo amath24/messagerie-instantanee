@@ -1,11 +1,11 @@
 /**
- * FilDirect — Panneau d'administration (filtres & modales CRUD)
+ * Waxtaan — Panneau d'administration (filtres & modales CRUD)
  * @file public/js/admin.js
  */
 (() => {
   'use strict';
 
-  const app = window.FilDirect;
+  const app = window.Waxtaan;
   const searchInput = document.querySelector('.js-admin-search');
   const roleFilter = document.querySelector('.js-admin-filter-role');
   const statusFilter = document.querySelector('.js-admin-filter-status');

@@ -1,11 +1,11 @@
 /**
- * FilDirect — Discussion générale temps réel
+ * Waxtaan — Discussion générale temps réel
  * @file public/js/chat.js
  */
 (() => {
   'use strict';
 
-  const app = window.FilDirect;
+  const app = window.Waxtaan;
   const feed = document.getElementById('chat-feed');
   const form = document.querySelector('.js-general-composer');
   const input = document.querySelector('.js-composer-input');

@@ -8,7 +8,7 @@ const userModel = require('../models/userModel');
 
 function destroyAndRedirect(req, res, query = '') {
   const clearAndGo = () => {
-    res.clearCookie('fildirect.sid');
+    res.clearCookie('waxtaan.sid');
     res.redirect(`/login${query}`);
   };
 

@@ -12,7 +12,7 @@
     : 0;
 %>
 
-<div class="chat-layout">
+<div class="chat-layout chat-layout--active">
   <%- include('partials/sidebar-members', {
     channel: 'general',
     members,
@@ -23,6 +23,12 @@
   <main class="chat-main" aria-label="Discussion générale">
     <header class="chat-header">
       <div class="chat-header__left">
+        <a href="/messages" class="btn-icon btn-icon--sm chat-back-btn" aria-label="Retour aux conversations">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="19" y1="12" x2="5" y2="12"/>
+            <polyline points="12 19 5 12 12 5"/>
+          </svg>
+        </a>
         <div class="avatar avatar--md avatar--group" aria-hidden="true">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>

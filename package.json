@@ -3,9 +3,13 @@
   "version": "1.0.0",
   "description": "",
   "main": "app.js",
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "dev": "nodemon app.js",
     "start": "node app.js",
+    "start:prod": "node db/init.js && node app.js",
     "db:init": "node db/init.js"
   },
   "keywords": [],

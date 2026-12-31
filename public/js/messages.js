@@ -1,11 +1,11 @@
 /**
- * FilDirect — Messagerie privée temps réel (1-à-1)
+ * Waxtaan — Messagerie privée temps réel (1-à-1)
  * @file public/js/messages.js
  */
 (() => {
   'use strict';
 
-  const app = window.FilDirect;
+  const app = window.Waxtaan;
   const feed = document.getElementById('dm-feed');
   const form = document.querySelector('.js-dm-composer');
   const input = document.querySelector('.js-composer-input');

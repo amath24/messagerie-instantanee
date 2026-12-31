@@ -1,5 +1,5 @@
--- Schéma SQL FilDirect (SQLite 3 / better-sqlite3)
--- Compatible avec les vues FilDirect (first_name, last_name, username)
+-- Schéma SQL Waxtaan (SQLite 3 / better-sqlite3)
+-- Compatible avec les vues Waxtaan (first_name, last_name, username)
 -- et avec une colonne email optionnelle (NULL autorisé).
 
 CREATE TABLE IF NOT EXISTS users (

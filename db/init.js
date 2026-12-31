@@ -18,7 +18,7 @@ const BCRYPT_ROUNDS = 10;
 function seedAdmin() {
   const username = (process.env.ADMIN_USERNAME || 'admin').trim();
   const firstName = (process.env.ADMIN_FIRST_NAME || 'Admin').trim();
-  const lastName = (process.env.ADMIN_LAST_NAME || 'FilDirect').trim();
+  const lastName = (process.env.ADMIN_LAST_NAME || 'Waxtaan').trim();
   const emailRaw = (process.env.ADMIN_EMAIL || '').trim();
   const email = emailRaw === '' ? null : emailRaw;
 
@@ -58,7 +58,7 @@ function seedWelcomeMessage() {
   db.prepare(`
     INSERT INTO messages (scope, kind, sender_id, recipient_id, content)
     VALUES ('general', 'system', NULL, NULL, ?)
-  `).run('Bienvenue sur la discussion générale FilDirect.');
+  `).run('Bienvenue sur la discussion générale Waxtaan.');
 
   return true;
 }

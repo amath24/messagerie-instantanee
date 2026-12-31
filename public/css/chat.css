@@ -1,5 +1,5 @@
 /* ==========================================================================
-   FilDirect — Page 2 Messagerie (2 colonnes style WhatsApp Web — exact Stitch)
+   Waxtaan — Page 2 Messagerie (2 colonnes style WhatsApp Web — exact Stitch)
    Fond discussion : #EFEAE2 · Bulle envoyée : #D9FDD3 · Notif système : #FFEECD
    ========================================================================== */
 
@@ -399,4 +399,48 @@
   margin: 6px 14px 0;
   font-size: var(--text-xs);
   color: var(--color-error);
+}
+
+/* ---------- Bouton retour mobile (caché sur desktop >= 769px) ---------- */
+.chat-back-btn {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .chat-layout--list .chat-main {
+    display: none;
+  }
+
+  .chat-layout--list .sidebar {
+    width: 100%;
+    border-right: none;
+  }
+
+  .chat-layout--active .sidebar {
+    display: none;
+  }
+
+  .chat-layout--active .chat-main {
+    width: 100%;
+  }
+
+  .chat-back-btn {
+    display: inline-flex;
+  }
+
+  .chat-feed {
+    padding: var(--space-md) var(--space-lg);
+  }
+
+  .msg--user {
+    max-width: 86%;
+  }
+
+  .conn-pill {
+    display: none;
+  }
+
+  .typing-row {
+    padding: 4px var(--space-lg);
+  }
 }

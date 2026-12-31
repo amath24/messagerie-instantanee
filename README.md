@@ -1,4 +1,4 @@
-# FilDirect — Messagerie interne temps réel (Projet L2)
+# Waxtaan — Messagerie interne temps réel (Projet L2)
 
 Application web desktop de messagerie instantanée temps réel réalisée avec **Node.js**, **Express 5**, **EJS 7**, **Socket.IO 4**, **express-session**, **bcryptjs** et **SQLite 3 (`better-sqlite3`)** dans le cadre du cursus **IDA (UNCHK)**.
 
@@ -6,7 +6,7 @@ Application web desktop de messagerie instantanée temps réel réalisée avec *
 
 | 1. Connexion (`/login`) | 2. Messagerie (`/chat` & `/messages/:id`) | 3. Administration (`/admin/users`) |
 | :---: | :---: | :---: |
-| ![Connexion FilDirect](public/images/mockups/connexion.png) | ![Messagerie FilDirect](public/images/mockups/messagerie.png) | ![Administration FilDirect](public/images/mockups/administration.png) |
+| ![Connexion Waxtaan](public/images/mockups/connexion.png) | ![Messagerie Waxtaan](public/images/mockups/messagerie.png) | ![Administration Waxtaan](public/images/mockups/administration.png) |
 
 ---
 
@@ -49,7 +49,7 @@ PORT=3000
 SESSION_SECRET=une_longue_chaine_aleatoire
 DB_PATH=./data/messagerie.db
 ADMIN_FIRST_NAME=Admin
-ADMIN_LAST_NAME=FilDirect
+ADMIN_LAST_NAME=Waxtaan
 ADMIN_USERNAME=admin
 ADMIN_EMAIL=
 ADMIN_PASSWORD=un_mot_de_passe_fort_8_car_min
@@ -91,7 +91,7 @@ Ouvrir `http://localhost:3000/login` dans un navigateur desktop.
 messagerie-instantanee/
 ├── AGENTS.md                 # Guide d'entrée contributeurs & assistants IA
 ├── agents/
-│   ├── color-code.md         # Conventions de nommage, couches, VS Code & tokens FilDirect
+│   ├── color-code.md         # Conventions de nommage, couches, VS Code & tokens Waxtaan
 │   └── git-guard.md          # Garde-fou Git & checklist anti-hallucination IA
 ├── docs/
 │   └── TASKS.md              # Suivi des tâches en binôme (Amath & Taibou)

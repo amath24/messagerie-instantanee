@@ -15,6 +15,11 @@ const app = express();
 const server = http.createServer(app);
 const io = new Server(server);
 
+// Nécessaire derrière un reverse proxy HTTPS (Render, Railway, Fly) pour cookie.secure
+if (process.env.NODE_ENV === 'production') {
+  app.set('trust proxy', 1);
+}
+
 // Moteur de vues EJS
 app.set('views', path.join(__dirname, 'views'));
 app.set('view engine', 'ejs');
@@ -35,6 +40,11 @@ app.set('realtime', realtime);
 app.use((req, res, next) => {
   res.locals.currentUser = null;
   next();
+});
+
+// Vérification de santé pour l'hébergeur (Render)
+app.get('/health', (req, res) => {
+  res.status(200).json({ status: 'ok' });
 });
 
 // Page d'accueil
