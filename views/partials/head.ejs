@@ -8,11 +8,20 @@
   <title><%= typeof title !== 'undefined' ? `${title} — Waxtaan` : 'Waxtaan — Messagerie interne' %></title>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=1">
   <link rel="shortcut icon" href="/favicon.svg?v=1">
-  <link rel="stylesheet" href="/css/tokens.css?v=4">
-  <link rel="stylesheet" href="/css/style.css?v=4">
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('waxtaan-theme') === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="/css/tokens.css?v=5">
+  <link rel="stylesheet" href="/css/style.css?v=5">
   <% if (typeof extraStyles !== 'undefined' && Array.isArray(extraStyles)) { %>
     <% extraStyles.forEach((href) => { %>
-      <link rel="stylesheet" href="<%= href %>?v=4">
+      <link rel="stylesheet" href="<%= href %>?v=5">
     <% }); %>
   <% } %>
 </head>

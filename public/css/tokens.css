@@ -63,6 +63,7 @@
   --color-on-error: #ffffff;
   --color-error-container: #ffdad6;
   --color-on-error-container: #93000a;
+  --color-error-border: #f3b8b2;
 
   /* Espacements (pas de 4px) */
   --space-xs: 4px;
@@ -91,4 +92,52 @@
   --z-menu: 30;
   --z-modal: 100;
   --z-toast: 200;
+}
+
+/* ==========================================================================
+   Thème sombre Waxtaan (palette plate inspirée de WhatsApp Web Dark)
+   Activé via <html data-theme="dark"> — zéro dégradé, zéro blur, 0ms
+   ========================================================================== */
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --color-primary: #00a884;
+  --color-on-primary: #111b21;
+  --color-primary-hover: #008f70;
+  --color-secondary: #53bdeb;
+  --color-secondary-container: #005c4b;
+  --color-on-secondary-container: #d9fdd3;
+
+  --color-surface: #111b21;
+  --color-on-surface: #e9edef;
+  --color-surface-low: #202c33;
+  --color-surface-container: #2a3942;
+  --color-surface-high: #32424d;
+  --color-text-muted: #8696a0;
+  --color-outline: #3b4a54;
+  --color-border: #2a3942;
+
+  --chat-canvas: #0b141a;
+  --msg-sent-bg: #005c4b;
+  --msg-sent-text: #e9edef;
+  --msg-received-bg: #202c33;
+  --msg-received-text: #e9edef;
+  --msg-system-bg: #182229;
+  --msg-system-text: #d1d7db;
+
+  --avatar-group: #00a884;
+  --avatar-a: #53bdeb;
+  --avatar-b: #e57a67;
+  --avatar-c: #a78bfa;
+  --avatar-d: #60a5fa;
+  --avatar-e: #6ee7b7;
+
+  --color-error: #f15c6d;
+  --color-on-error: #111b21;
+  --color-error-container: #4e1a1a;
+  --color-on-error-container: #ffd8d4;
+  --color-error-border: #7f2d2d;
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.45);
 }
