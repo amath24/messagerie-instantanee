@@ -225,8 +225,69 @@
     });
   }
 
+  /**
+   * Initialise le basculement thème clair / thème sombre (persisté dans localStorage).
+   */
+  function initThemeToggle() {
+    const buttons = document.querySelectorAll('.js-theme-toggle');
+    if (buttons.length === 0) return;
+
+    const syncButtons = (isDark) => {
+      buttons.forEach((btn) => {
+        btn.setAttribute('aria-pressed', String(isDark));
+        const label = btn.querySelector('.js-theme-label');
+        if (label) {
+          label.textContent = isDark ? 'Thème clair' : 'Thème sombre';
+        }
+      });
+    };
+
+    const isInitiallyDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    syncButtons(isInitiallyDark);
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const nextDark = document.documentElement.getAttribute('data-theme') !== 'dark';
+        if (nextDark) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        } else {
+          document.documentElement.removeAttribute('data-theme');
+        }
+        try {
+          localStorage.setItem('waxtaan-theme', nextDark ? 'dark' : 'light');
+        } catch (e) {}
+        syncButtons(nextDark);
+      });
+    });
+  }
+
+  /**
+   * Initialise les boutons de copie de lien d'invitation.
+   */
+  function initCopyInvite() {
+    document.querySelectorAll('.js-copy-invite').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const input = document.getElementById(btn.dataset.copyTarget);
+        if (!input) return;
+        input.select();
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(input.value);
+          } else {
+            document.execCommand('copy');
+          }
+          toast("Lien d'invitation copié !", 'success');
+        } catch (err) {
+          toast('Sélectionnez le lien et copiez-le manuellement.', 'warning');
+        }
+      });
+    });
+  }
+
+  initThemeToggle();
   initDropdownMenu();
   initModals();
+  initCopyInvite();
 
   window.Waxtaan = {
     appMode,

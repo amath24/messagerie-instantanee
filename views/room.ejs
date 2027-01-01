@@ -1,0 +1,138 @@
+<%# Page 2 ter — Discussion de groupe sur invitation %>
+<%- include('partials/head', {
+  title: room.name,
+  bodyClass: 'page-chat',
+  extraStyles: ['/css/chat.css']
+}) %>
+
+<%
+  const roomMessages = typeof messages !== 'undefined' && Array.isArray(messages) ? messages : [];
+  const participants = typeof roomMembers !== 'undefined' && Array.isArray(roomMembers) ? roomMembers : [];
+  const canInvite = typeof invitableUsers !== 'undefined' && Array.isArray(invitableUsers) ? invitableUsers : [];
+%>
+
+<div class="chat-layout chat-layout--active">
+  <%- include('partials/sidebar-members', {
+    channel: 'room',
+    selectedRoomId: room.id,
+    members,
+    rooms,
+    currentUser,
+    generalSummary
+  }) %>
+
+  <main class="chat-main" aria-label="Discussion <%= room.name %>">
+    <header class="chat-header">
+      <div class="chat-header__left">
+        <a href="/messages" class="btn-icon btn-icon--sm chat-back-btn" aria-label="Retour aux conversations">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="19" y1="12" x2="5" y2="12"/>
+            <polyline points="12 19 5 12 12 5"/>
+          </svg>
+        </a>
+        <div class="avatar avatar--md avatar--d" aria-hidden="true">#</div>
+        <div>
+          <h1 class="chat-header__title"><%= room.name %></h1>
+          <p class="chat-header__status">
+            <%= participants.length %> participant(s) :
+            <%= participants.map((p) => `${p.firstName} ${p.lastName}`).join(', ') %>
+          </p>
+        </div>
+      </div>
+
+      <div class="chat-header__actions">
+        <button type="button" class="btn btn--outline btn--sm js-open-modal" data-modal-target="modal-invite-members">
+          + Inviter
+        </button>
+        <span class="conn-pill conn-pill--connecting js-conn-pill" role="status">
+          <span class="conn-pill__dot" aria-hidden="true"></span>
+          <span class="js-conn-pill-text">Initialisation…</span>
+        </span>
+      </div>
+    </header>
+
+    <%- include('partials/connection-banner', { isPreviewMode }) %>
+
+    <section
+      class="chat-feed js-chat-feed"
+      id="room-feed"
+      data-scope="room"
+      data-room-id="<%= room.id %>"
+      aria-label="Messages de <%= room.name %>"
+      aria-live="polite"
+    >
+      <% if (roomMessages.length === 0) { %>
+        <div class="chat-empty js-empty-state">
+          <p class="chat-empty__title">Aucun message dans cette discussion.</p>
+        </div>
+      <% } else { %>
+        <% roomMessages.forEach((message) => { %>
+          <%- include('partials/message-item', { message, currentUser, showSenderName: true }) %>
+        <% }); %>
+      <% } %>
+    </section>
+
+    <div class="typing-row js-typing-indicator is-hidden" aria-live="polite">
+      <span class="js-typing-text"></span>
+    </div>
+
+    <footer class="composer">
+      <form class="composer__form js-room-composer" action="/rooms/<%= room.id %>/messages" method="POST">
+        <label for="room-message-input" class="sr-only">Écrire un message</label>
+        <input
+          type="text"
+          id="room-message-input"
+          name="content"
+          class="composer__input js-composer-input"
+          maxlength="2000"
+          placeholder="Écrire un message dans <%= room.name %>"
+          autocomplete="off"
+          required
+        >
+        <button type="submit" class="btn-icon btn-icon--primary" aria-label="Envoyer le message">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="22" y1="2" x2="11" y2="13"/>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+          </svg>
+        </button>
+      </form>
+      <p class="composer__error is-hidden js-composer-error" role="alert"></p>
+    </footer>
+  </main>
+</div>
+
+<%# Modale : Inviter d'autres personnes dans cette discussion %>
+<div class="modal is-hidden" id="modal-invite-members" role="dialog" aria-modal="true" aria-labelledby="modal-invite-title">
+  <div class="modal__backdrop js-close-modal"></div>
+  <div class="modal__dialog">
+    <header class="modal__header">
+      <h2 class="modal__title" id="modal-invite-title">Inviter dans « <%= room.name %> »</h2>
+      <button type="button" class="btn-icon btn-icon--sm js-close-modal" aria-label="Fermer">&times;</button>
+    </header>
+    <form action="/rooms/<%= room.id %>/invite" method="POST">
+      <div class="modal__body form">
+        <% if (canInvite.length === 0) { %>
+          <p class="text-muted">Tous les membres actifs participent déjà à cette discussion.</p>
+        <% } else { %>
+          <div class="checklist">
+            <% canInvite.forEach((member) => { %>
+              <label class="checklist__item">
+                <input type="checkbox" name="memberIds" value="<%= member.id %>">
+                <span><%= member.firstName %> <%= member.lastName %></span>
+                <span class="checklist__username">@<%= member.username %></span>
+              </label>
+            <% }); %>
+          </div>
+        <% } %>
+      </div>
+      <footer class="modal__footer">
+        <button type="button" class="btn btn--outline js-close-modal">Fermer</button>
+        <% if (canInvite.length > 0) { %>
+          <button type="submit" class="btn btn--primary">Inviter</button>
+        <% } %>
+      </footer>
+    </form>
+  </div>
+</div>
+
+<%- include('partials/scripts', { extraScripts: ['/js/rooms.js'] }) %>

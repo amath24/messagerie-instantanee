@@ -95,8 +95,9 @@ L'application respecte une séparation stricte des responsabilités :
 - **Initialisation DB** : `npm run db:init` vérifié idempotent (double exécution sans doublon), contraintes `CHECK` / `UNIQUE` validées.
 - **Auth & RBAC** : `10/10` tests passés (redirection non connecté, erreurs `401` génériques, `403` compte désactivé / non-admin, changement de mot de passe, révocation live, déconnexion).
 - **Bout-en-bout & Socket.IO** : `11/11` tests passés (notification système automatique *Mamadou Diop*, anti-auto-suppression, échappement XSS, anti-IDOR DM, handshake WS authentifié, présence multi-onglets, isolation `dm:1:2`, coupure live).
+- **Inscription & discussions sur invitation** : tests passés (`verify_register_rooms.js`) — création d'un nouveau compte personne via `/register` (rôle `member`, rejet doublon `409`, notification système dans `#général`), création de salon de groupe (`/rooms`), blocage `403` des non-invités, invitation de nouveaux membres et échanges temps réel.
 - **Audit HTML/CSS** : `8/8` routes valides (balises équilibrées, 0 ID dupliqué, 0 classe manquante, 0 asset cassé).
-- **Test manuel navigateur** : validé en local avec le compte `admin` et un second compte membre.
+- **Test manuel navigateur** : validé en local avec le compte `admin` et création d'un nouveau compte utilisateur (*taibou diallo*, test des messages généraux et privés enregistrés en base SQLite).
 
 ---
 

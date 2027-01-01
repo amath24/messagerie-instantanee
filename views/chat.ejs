@@ -10,12 +10,15 @@
   const participantCount = typeof members !== 'undefined' && Array.isArray(members)
     ? members.filter((m) => m.isActive !== false).length
     : 0;
+  const isAdmin = typeof currentUser !== 'undefined' && currentUser && currentUser.role === 'admin';
+  const shareUrl = typeof inviteUrl !== 'undefined' ? inviteUrl : '';
 %>
 
 <div class="chat-layout chat-layout--active">
   <%- include('partials/sidebar-members', {
     channel: 'general',
     members,
+    rooms,
     currentUser,
     generalSummary
   }) %>
@@ -43,10 +46,17 @@
         </div>
       </div>
 
-      <span class="conn-pill conn-pill--connecting js-conn-pill" role="status">
-        <span class="conn-pill__dot" aria-hidden="true"></span>
-        <span class="js-conn-pill-text">Initialisation…</span>
-      </span>
+      <div class="chat-header__actions">
+        <% if (isAdmin && shareUrl) { %>
+          <button type="button" class="btn btn--outline btn--sm js-open-modal" data-modal-target="modal-general-invite">
+            + Lien d'invitation
+          </button>
+        <% } %>
+        <span class="conn-pill conn-pill--connecting js-conn-pill" role="status">
+          <span class="conn-pill__dot" aria-hidden="true"></span>
+          <span class="js-conn-pill-text">Initialisation…</span>
+        </span>
+      </div>
     </header>
 
     <%- include('partials/connection-banner', { isPreviewMode }) %>
@@ -97,5 +107,43 @@
     </footer>
   </main>
 </div>
+
+<% if (isAdmin && shareUrl) { %>
+  <div class="modal is-hidden" id="modal-general-invite" role="dialog" aria-modal="true" aria-labelledby="modal-general-invite-title">
+    <div class="modal__backdrop js-close-modal"></div>
+    <div class="modal__dialog">
+      <header class="modal__header">
+        <h2 class="modal__title" id="modal-general-invite-title">Inviter dans votre discussion générale</h2>
+        <button type="button" class="btn-icon btn-icon--sm js-close-modal" aria-label="Fermer">&times;</button>
+      </header>
+      <div class="modal__body form">
+        <p class="modal__text">
+          Partagez ce lien privé aux personnes que vous souhaitez inviter dans votre espace :
+        </p>
+        <div class="field">
+          <label for="general-invite-url" class="field__label">Lien d'invitation</label>
+          <div class="invite-copy-row">
+            <input
+              type="text"
+              id="general-invite-url"
+              class="field__input"
+              value="<%= shareUrl %>"
+              readonly
+            >
+            <button type="button" class="btn btn--primary btn--sm js-copy-invite" data-copy-target="general-invite-url">
+              Copier
+            </button>
+          </div>
+        </div>
+      </div>
+      <footer class="modal__footer">
+        <form action="/chat/invite/regenerate" method="POST" class="inline-form">
+          <button type="submit" class="btn btn--outline-muted btn--sm">Renouveler le lien</button>
+        </form>
+        <button type="button" class="btn btn--outline js-close-modal">Fermer</button>
+      </footer>
+    </div>
+  </div>
+<% } %>
 
 <%- include('partials/scripts', { extraScripts: ['/js/chat.js'] }) %>

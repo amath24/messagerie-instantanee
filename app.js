@@ -9,6 +9,7 @@ const sessionMiddleware = require('./config/session');
 const initSockets = require('./sockets');
 const authRoutes = require('./routes/auth');
 const chatRoutes = require('./routes/chat');
+const roomRoutes = require('./routes/rooms');
 const adminRoutes = require('./routes/admin');
 
 const app = express();
@@ -55,6 +56,7 @@ app.get('/', (req, res) => {
 // Routes applicatives
 app.use('/', authRoutes);
 app.use('/', chatRoutes);
+app.use('/', roomRoutes);
 app.use('/admin', adminRoutes);
 
 // Gestion d'erreur 404 (compatible Express 5)

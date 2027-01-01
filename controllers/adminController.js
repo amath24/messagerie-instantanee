@@ -1,8 +1,6 @@
 /**
- * Contrôleur d'administration des utilisateurs (CRUD, activation/désactivation,
- * notification système automatique dans #général à l'ajout d'un membre).
+ * Contrôleur d'administration des utilisateurs, strictement cloisonné par workspace_id.
  * @file controllers/adminController.js
- * @security Toutes les routes sont protégées par requireAuth + requireAdmin.
  */
 const bcrypt = require('bcryptjs');
 const userModel = require('../models/userModel');
@@ -16,9 +14,10 @@ function redirectWith(res, key, msg) {
 }
 
 function listUsers(req, res) {
+  const wsId = req.user.workspaceId;
   const realtime = req.app.get('realtime');
-  const onlineSet = new Set(realtime ? realtime.getOnlineUserIds() : []);
-  const users = userModel.findAll().map((u) => ({
+  const onlineSet = new Set(realtime ? realtime.getOnlineUserIds(wsId) : []);
+  const users = userModel.findAllByWorkspace(wsId).map((u) => ({
     ...u,
     isOnline: onlineSet.has(u.id) && u.isActive,
   }));
@@ -35,6 +34,7 @@ function listUsers(req, res) {
 
 async function createUser(req, res, next) {
   try {
+    const wsId = req.user.workspaceId;
     const firstName = typeof req.body.firstName === 'string' ? req.body.firstName.trim() : '';
     const lastName = typeof req.body.lastName === 'string' ? req.body.lastName.trim() : '';
     const username = typeof req.body.username === 'string' ? req.body.username.trim() : '';
@@ -56,6 +56,7 @@ async function createUser(req, res, next) {
 
     const passwordHash = await bcrypt.hash(password, BCRYPT_ROUNDS);
     const created = userModel.createUser({
+      workspaceId: wsId,
       firstName,
       lastName,
       username,
@@ -64,12 +65,11 @@ async function createUser(req, res, next) {
       role,
     });
 
-    // Notification système automatique dans la discussion générale (exigence clé du sujet)
     const noticeText = `L'administrateur vient d'ajouter ${created.firstName} ${created.lastName} à la plateforme. Bienvenue à lui !`;
-    const systemMsg = messageModel.createSystemMessage(noticeText);
+    const systemMsg = messageModel.createSystemMessage(wsId, noticeText);
 
     const realtime = req.app.get('realtime');
-    if (realtime) realtime.emitSystemMessage(systemMsg);
+    if (realtime) realtime.emitSystemMessage(wsId, systemMsg);
 
     return redirectWith(
       res,
@@ -86,8 +86,9 @@ async function createUser(req, res, next) {
 
 async function editUser(req, res, next) {
   try {
+    const wsId = req.user.workspaceId;
     const targetId = Number(req.params.id);
-    const existing = userModel.findById(targetId);
+    const existing = userModel.findByIdInWorkspace(targetId, wsId);
     if (!existing) {
       return redirectWith(res, 'error', 'Utilisateur introuvable.');
     }
@@ -102,7 +103,6 @@ async function editUser(req, res, next) {
       return redirectWith(res, 'error', 'Champs invalides (identifiant 3+ caractères).');
     }
 
-    // Empêcher l'admin de se retirer lui-même ses droits administrateur
     if (existing.id === req.user.id && role !== 'admin') {
       role = 'admin';
     }
@@ -139,8 +139,9 @@ async function editUser(req, res, next) {
 }
 
 function toggleUser(req, res) {
+  const wsId = req.user.workspaceId;
   const targetId = Number(req.params.id);
-  const existing = userModel.findById(targetId);
+  const existing = userModel.findByIdInWorkspace(targetId, wsId);
   if (!existing) {
     return redirectWith(res, 'error', 'Utilisateur introuvable.');
   }
@@ -151,10 +152,9 @@ function toggleUser(req, res) {
 
   const updated = userModel.toggleActive(existing.id);
 
-  // Couper immédiatement les sockets actives si le compte vient d'être désactivé
   if (updated && !updated.isActive) {
     const realtime = req.app.get('realtime');
-    if (realtime) realtime.disconnectUserSockets(updated.id);
+    if (realtime) realtime.disconnectUserSockets(updated.id, wsId);
   }
 
   const label = updated.isActive ? 'réactivé' : 'désactivé';
@@ -162,8 +162,9 @@ function toggleUser(req, res) {
 }
 
 function deleteUser(req, res) {
+  const wsId = req.user.workspaceId;
   const targetId = Number(req.params.id);
-  const existing = userModel.findById(targetId);
+  const existing = userModel.findByIdInWorkspace(targetId, wsId);
   if (!existing) {
     return redirectWith(res, 'error', 'Utilisateur introuvable.');
   }
@@ -173,7 +174,7 @@ function deleteUser(req, res) {
   }
 
   const realtime = req.app.get('realtime');
-  if (realtime) realtime.disconnectUserSockets(existing.id);
+  if (realtime) realtime.disconnectUserSockets(existing.id, wsId);
 
   userModel.deleteUser(existing.id);
   return redirectWith(res, 'success', `Le compte de ${existing.firstName} ${existing.lastName} a été supprimé.`);

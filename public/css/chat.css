@@ -68,6 +68,13 @@
   color: var(--color-text-muted);
 }
 
+.sidebar__actions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
 /* Menu déroulant ⋮ */
 .menu-wrap {
   position: relative;
@@ -226,6 +233,16 @@
   margin: 0;
   font-size: var(--text-sm);
   color: var(--color-text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chat-header__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  flex-shrink: 0;
 }
 
 .conn-pill {

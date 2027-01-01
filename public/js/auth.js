@@ -56,6 +56,25 @@
     });
   }
 
+  const registerForm = document.querySelector('.js-register-form');
+  if (registerForm) {
+    registerForm.addEventListener('submit', (event) => {
+      const pass = registerForm.querySelector('#reg-password');
+      const confirm = registerForm.querySelector('#reg-confirm');
+      const errorEl = registerForm.querySelector('.js-register-match-error');
+
+      if (pass && confirm && pass.value !== confirm.value) {
+        event.preventDefault();
+        if (errorEl) {
+          errorEl.textContent = 'Les deux mots de passe ne correspondent pas.';
+          errorEl.classList.remove('is-hidden');
+        }
+        return;
+      }
+      if (errorEl) errorEl.classList.add('is-hidden');
+    });
+  }
+
   const passwordForm = document.querySelector('.js-password-form');
   if (passwordForm) {
     passwordForm.addEventListener('submit', (event) => {

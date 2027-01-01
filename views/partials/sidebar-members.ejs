@@ -1,12 +1,15 @@
-<%# Panneau gauche style WhatsApp Web (exact Stitch) : profil connecté, menu ⋮, Discussion générale épinglée & membres %>
+<%# Panneau gauche style WhatsApp Web : profil connecté, bouton +, menu ⋮, Discussion générale, salons de groupe & contacts %>
 <%
   const me = typeof currentUser !== 'undefined' && currentUser ? currentUser : { id: '', firstName: 'Membre', lastName: '', role: 'member' };
   const myInitials = `${(me.firstName || '?')[0]}${(me.lastName || '')[0] || ''}`.toUpperCase();
   const isAdmin = me.role === 'admin';
   const allMembers = typeof members !== 'undefined' && Array.isArray(members) ? members : [];
   const contacts = allMembers.filter((m) => String(m.id) !== String(me.id));
+  const activeContacts = contacts.filter((m) => m.isActive !== false);
+  const myRooms = typeof rooms !== 'undefined' && Array.isArray(rooms) ? rooms : [];
   const activeChannel = typeof channel !== 'undefined' ? channel : 'general';
   const activeRecipient = typeof selectedUserId !== 'undefined' ? String(selectedUserId) : '';
+  const activeRoomId = typeof selectedRoomId !== 'undefined' ? String(selectedRoomId) : '';
   const generalMeta = typeof generalSummary !== 'undefined' && generalSummary ? generalSummary : { preview: 'Ouvrir le salon commun', time: '' };
   const getInitials = (m) => `${(m.firstName || '?')[0]}${(m.lastName || '')[0] || ''}`.toUpperCase();
 %>
@@ -20,34 +23,49 @@
       </div>
     </div>
 
-    <div class="menu-wrap">
+    <div class="sidebar__actions">
       <button
         type="button"
-        class="btn-icon js-menu-toggle"
-        aria-label="Menu utilisateur"
-        aria-expanded="false"
-        aria-controls="user-menu-dropdown"
+        class="btn-icon js-open-modal"
+        data-modal-target="modal-create-room"
+        title="Nouvelle discussion (inviter des membres)"
+        aria-label="Nouvelle discussion"
       >
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <circle cx="12" cy="5" r="2"/>
-          <circle cx="12" cy="12" r="2"/>
-          <circle cx="12" cy="19" r="2"/>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="12" y1="5" x2="12" y2="19"/>
+          <line x1="5" y1="12" x2="19" y2="12"/>
         </svg>
       </button>
 
-      <nav id="user-menu-dropdown" class="dropdown-menu is-hidden js-menu-dropdown" aria-label="Actions du compte">
-        <% if (isAdmin) { %>
-          <a href="/admin/users" class="dropdown-menu__item">Administration</a>
-        <% } %>
-        <a href="/profile" class="dropdown-menu__item">Mon profil</a>
-        <button type="button" class="dropdown-menu__item js-theme-toggle" aria-pressed="false">
-          <span class="js-theme-label">Thème sombre</span>
+      <div class="menu-wrap">
+        <button
+          type="button"
+          class="btn-icon js-menu-toggle"
+          aria-label="Menu utilisateur"
+          aria-expanded="false"
+          aria-controls="user-menu-dropdown"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <circle cx="12" cy="5" r="2"/>
+            <circle cx="12" cy="12" r="2"/>
+            <circle cx="12" cy="19" r="2"/>
+          </svg>
         </button>
-        <a href="/messages" class="dropdown-menu__item">Fermer la discussion</a>
-        <form action="/logout" method="POST" class="dropdown-menu__form">
-          <button type="submit" class="dropdown-menu__item dropdown-menu__item--danger">Déconnexion</button>
-        </form>
-      </nav>
+
+        <nav id="user-menu-dropdown" class="dropdown-menu is-hidden js-menu-dropdown" aria-label="Actions du compte">
+          <% if (isAdmin) { %>
+            <a href="/admin/users" class="dropdown-menu__item">Administration</a>
+          <% } %>
+          <a href="/profile" class="dropdown-menu__item">Mon profil</a>
+          <button type="button" class="dropdown-menu__item js-theme-toggle" aria-pressed="false">
+            <span class="js-theme-label">Thème sombre</span>
+          </button>
+          <a href="/messages" class="dropdown-menu__item">Fermer la discussion</a>
+          <form action="/logout" method="POST" class="dropdown-menu__form">
+            <button type="submit" class="dropdown-menu__item dropdown-menu__item--danger">Déconnexion</button>
+          </form>
+        </nav>
+      </div>
     </div>
   </header>
 
@@ -76,10 +94,29 @@
       </div>
     </a>
 
+    <% myRooms.forEach((r) => { %>
+      <a
+        href="/rooms/<%= r.id %>"
+        class="chat-item <%= activeChannel === 'room' && activeRoomId === String(r.id) ? 'is-active' : '' %>"
+        data-room-id="<%= r.id %>"
+      >
+        <div class="avatar avatar--lg avatar--d" aria-hidden="true">#</div>
+        <div class="chat-item__body">
+          <div class="chat-item__top">
+            <span class="chat-item__name"><%= r.name %></span>
+            <span class="chat-item__time"><%= r.lastMessageTime || '' %></span>
+          </div>
+          <div class="chat-item__bottom">
+            <p class="chat-item__preview"><%= r.lastMessagePreview %></p>
+          </div>
+        </div>
+      </a>
+    <% }); %>
+
     <% contacts.forEach((member) => { %>
       <a
         href="/messages/<%= member.id %>"
-        class="chat-item <%= activeRecipient === String(member.id) ? 'is-active' : '' %>"
+        class="chat-item <%= activeChannel === 'dm' && activeRecipient === String(member.id) ? 'is-active' : '' %>"
         data-member-id="<%= member.id %>"
       >
         <div class="avatar avatar--lg avatar--<%= member.colorKey || 'a' %>" aria-hidden="true">
@@ -102,3 +139,43 @@
     <% }); %>
   </nav>
 </aside>
+
+<%# Modale : Créer une discussion et inviter des membres %>
+<div class="modal is-hidden" id="modal-create-room" role="dialog" aria-modal="true" aria-labelledby="modal-create-room-title">
+  <div class="modal__backdrop js-close-modal"></div>
+  <div class="modal__dialog">
+    <header class="modal__header">
+      <h2 class="modal__title" id="modal-create-room-title">Nouvelle discussion</h2>
+      <button type="button" class="btn-icon btn-icon--sm js-close-modal" aria-label="Fermer">&times;</button>
+    </header>
+    <form action="/rooms" method="POST">
+      <div class="modal__body form">
+        <div class="field">
+          <label for="room-name" class="field__label">Nom de la discussion</label>
+          <input type="text" id="room-name" name="name" class="field__input" placeholder="Ex. Groupe L2, Projet Web…" required maxlength="80">
+        </div>
+
+        <div class="field">
+          <span class="field__label">Inviter des membres</span>
+          <% if (activeContacts.length === 0) { %>
+            <p class="text-muted">Aucun autre membre actif à inviter pour le moment.</p>
+          <% } else { %>
+            <div class="checklist">
+              <% activeContacts.forEach((member) => { %>
+                <label class="checklist__item">
+                  <input type="checkbox" name="memberIds" value="<%= member.id %>">
+                  <span><%= member.firstName %> <%= member.lastName %></span>
+                  <span class="checklist__username">@<%= member.username %></span>
+                </label>
+              <% }); %>
+            </div>
+          <% } %>
+        </div>
+      </div>
+      <footer class="modal__footer">
+        <button type="button" class="btn btn--outline js-close-modal">Annuler</button>
+        <button type="submit" class="btn btn--primary">Créer et ouvrir</button>
+      </footer>
+    </form>
+  </div>
+</div>

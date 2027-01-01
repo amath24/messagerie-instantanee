@@ -1,13 +1,14 @@
 /**
- * Modèle d'accès aux données Utilisateur (SQLite 3 / better-sqlite3).
+ * Modèle d'accès aux données Utilisateur (SQLite 3 / better-sqlite3), scopé par workspace_id.
  * @file models/userModel.js
  * @security Toutes les requêtes sont paramétrées (?). password_hash n'est jamais
- *           renvoyé par les méthodes publiques (utiliser *WithPassword uniquement pour l'auth).
+ *           renvoyé par les méthodes publiques.
  */
 const db = require('../config/db');
 
 const PUBLIC_COLUMNS = `
   id,
+  workspace_id,
   first_name,
   last_name,
   username,
@@ -21,16 +22,11 @@ const PUBLIC_COLUMNS = `
 
 const ALLOWED_COLORS = ['a', 'b', 'c', 'd', 'e'];
 
-/**
- * Convertit une ligne SQLite snake_case en objet camelCase prêt pour les vues/contrôleurs.
- * @param {object|undefined} row
- * @param {boolean} [includePassword=false]
- * @returns {object|null}
- */
 function mapUser(row, includePassword = false) {
   if (!row) return null;
   const user = {
     id: row.id,
+    workspaceId: row.workspace_id,
     firstName: row.first_name,
     lastName: row.last_name,
     username: row.username,
@@ -48,21 +44,24 @@ function mapUser(row, includePassword = false) {
 }
 
 /**
- * Liste tous les utilisateurs (sans mot de passe), triés par rôle puis prénom/nom.
+ * Liste tous les utilisateurs d'un espace donné (sans mot de passe).
+ * @param {number} workspaceId
  * @returns {Array<object>}
  */
-function findAll() {
+function findAllByWorkspace(workspaceId) {
+  const wsId = Number(workspaceId);
+  if (!Number.isInteger(wsId) || wsId <= 0) return [];
   const rows = db
-    .prepare(`SELECT ${PUBLIC_COLUMNS} FROM users ORDER BY CASE role WHEN 'admin' THEN 0 ELSE 1 END, first_name ASC, last_name ASC`)
-    .all();
+    .prepare(`
+      SELECT ${PUBLIC_COLUMNS}
+      FROM users
+      WHERE workspace_id = ?
+      ORDER BY CASE role WHEN 'admin' THEN 0 ELSE 1 END, first_name ASC, last_name ASC
+    `)
+    .all(wsId);
   return rows.map((row) => mapUser(row));
 }
 
-/**
- * Recherche un utilisateur public par identifiant numérique.
- * @param {number|string} id
- * @returns {object|null}
- */
 function findById(id) {
   const numericId = Number(id);
   if (!Number.isInteger(numericId) || numericId <= 0) return null;
@@ -71,10 +70,23 @@ function findById(id) {
 }
 
 /**
- * Recherche un utilisateur public par identifiant de connexion (insensible à la casse).
- * @param {string} username
+ * Recherche un utilisateur uniquement s'il appartient à l'espace indiqué.
+ * @param {number|string} id
+ * @param {number} workspaceId
  * @returns {object|null}
  */
+function findByIdInWorkspace(id, workspaceId) {
+  const numericId = Number(id);
+  const wsId = Number(workspaceId);
+  if (!Number.isInteger(numericId) || numericId <= 0 || !Number.isInteger(wsId) || wsId <= 0) {
+    return null;
+  }
+  const row = db
+    .prepare(`SELECT ${PUBLIC_COLUMNS} FROM users WHERE id = ? AND workspace_id = ?`)
+    .get(numericId, wsId);
+  return mapUser(row);
+}
+
 function findByUsername(username) {
   if (typeof username !== 'string' || username.trim() === '') return null;
   const row = db
@@ -83,11 +95,6 @@ function findByUsername(username) {
   return mapUser(row);
 }
 
-/**
- * Recherche un utilisateur avec son hash de mot de passe (usage interne auth uniquement).
- * @param {string} username
- * @returns {object|null}
- */
 function findByUsernameWithPassword(username) {
   if (typeof username !== 'string' || username.trim() === '') return null;
   const row = db
@@ -96,11 +103,6 @@ function findByUsernameWithPassword(username) {
   return mapUser(row, true);
 }
 
-/**
- * Recherche un utilisateur par ID avec son hash de mot de passe (changement de mot de passe).
- * @param {number|string} id
- * @returns {object|null}
- */
 function findByIdWithPassword(id) {
   const numericId = Number(id);
   if (!Number.isInteger(numericId) || numericId <= 0) return null;
@@ -110,39 +112,22 @@ function findByIdWithPassword(id) {
   return mapUser(row, true);
 }
 
-/**
- * Crée un nouvel utilisateur en base.
- * @param {object} payload
- * @param {string} payload.firstName
- * @param {string} payload.lastName
- * @param {string} payload.username
- * @param {string|null} [payload.email]
- * @param {string} payload.passwordHash
- * @param {'admin'|'member'} [payload.role='member']
- * @param {string} [payload.colorKey]
- * @returns {object} Utilisateur public créé
- */
-function createUser({ firstName, lastName, username, email = null, passwordHash, role = 'member', colorKey }) {
-  const countRow = db.prepare('SELECT COUNT(*) AS count FROM users').get();
-  const pickedColor = colorKey || ALLOWED_COLORS[countRow.count % ALLOWED_COLORS.length];
+function createUser({ workspaceId, firstName, lastName, username, email = null, passwordHash, role = 'member', colorKey }) {
+  const wsId = Number(workspaceId);
+  const countRow = db.prepare('SELECT COUNT(*) AS count FROM users WHERE workspace_id = ?').get(wsId);
+  const pickedColor = colorKey || (role === 'admin' && countRow.count === 0 ? 'group' : ALLOWED_COLORS[countRow.count % ALLOWED_COLORS.length]);
   const normalizedEmail = email && email.trim() !== '' ? email.trim() : null;
 
   const result = db
     .prepare(`
-      INSERT INTO users (first_name, last_name, username, email, password_hash, role, is_active, color_key)
-      VALUES (?, ?, ?, ?, ?, ?, 1, ?)
+      INSERT INTO users (workspace_id, first_name, last_name, username, email, password_hash, role, is_active, color_key)
+      VALUES (?, ?, ?, ?, ?, ?, ?, 1, ?)
     `)
-    .run(firstName.trim(), lastName.trim(), username.trim(), normalizedEmail, passwordHash, role, pickedColor);
+    .run(wsId, firstName.trim(), lastName.trim(), username.trim(), normalizedEmail, passwordHash, role, pickedColor);
 
   return findById(result.lastInsertRowid);
 }
 
-/**
- * Met à jour les informations de profil/rôle d'un utilisateur (et son mot de passe si fourni).
- * @param {number|string} id
- * @param {object} payload
- * @returns {object|null}
- */
 function updateUser(id, { firstName, lastName, username, email = null, role, passwordHash = null }) {
   const numericId = Number(id);
   if (!Number.isInteger(numericId) || numericId <= 0) return null;
@@ -165,12 +150,6 @@ function updateUser(id, { firstName, lastName, username, email = null, role, pas
   return findById(numericId);
 }
 
-/**
- * Met à jour uniquement le hash du mot de passe d'un utilisateur.
- * @param {number|string} id
- * @param {string} passwordHash
- * @returns {boolean}
- */
 function updatePassword(id, passwordHash) {
   const numericId = Number(id);
   if (!Number.isInteger(numericId) || numericId <= 0) return false;
@@ -180,11 +159,6 @@ function updatePassword(id, passwordHash) {
   return result.changes > 0;
 }
 
-/**
- * Inverse le statut actif/désactivé d'un utilisateur.
- * @param {number|string} id
- * @returns {object|null}
- */
 function toggleActive(id) {
   const existing = findById(id);
   if (!existing) return null;
@@ -194,11 +168,6 @@ function toggleActive(id) {
   return findById(existing.id);
 }
 
-/**
- * Supprime définitivement un utilisateur par ID.
- * @param {number|string} id
- * @returns {boolean}
- */
 function deleteUser(id) {
   const numericId = Number(id);
   if (!Number.isInteger(numericId) || numericId <= 0) return false;
@@ -207,8 +176,9 @@ function deleteUser(id) {
 }
 
 module.exports = {
-  findAll,
+  findAllByWorkspace,
   findById,
+  findByIdInWorkspace,
   findByUsername,
   findByUsernameWithPassword,
   findByIdWithPassword,

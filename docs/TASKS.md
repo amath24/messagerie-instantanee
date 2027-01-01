@@ -77,9 +77,11 @@ Ce fichier sert à suivre **ce qui est fait**, **ce qu'il reste à faire** et **
 
 ## 3. Tests à faire ensemble dans le navigateur avant la soutenance
 
-- [x] Tests automatisés backend (`verify_b1.js`, `verify_auth.js`, `verify_full_app.js`) : **tous passés**.
+- [x] Tests automatisés backend (`verify_b1.js`, `verify_auth.js`, `verify_full_app.js`, `verify_register_rooms.js`) : **tous passés**.
+- [ ] 🟢 **Test manuel création de compte (`/register`)** : créer une nouvelle personne (ex. *Fatou Ndiaye*) → connexion automatique avec rôle `member` + notification système visible dans `#général`.
+- [ ] 🟢 **Test manuel ajout admin (`Mamadou Diop`)** : l'admin crée une personne → la notification jaune apparaît en direct dans `#général`.
+- [ ] 🟢 **Test manuel discussion & invitation (`/rooms`)** : créer un salon privé, inviter une personne, vérifier qu'un non-invité reçoit `403` puis qu'il y accède après invitation.
 - [ ] 🟢 **Test manuel 2 navigateurs / onglets** : message général reçu sans rechargement.
-- [ ] 🟢 **Test manuel ajout Mamadou Diop** : la notification jaune apparaît en direct dans `#général`.
 - [ ] 🟢 **Test manuel `403`** : membre normal bloqué sur `/admin/users`.
 - [ ] 🟢 **Test manuel confidentialité DM** : un 3ᵉ membre ne voit pas l'échange privé entre A et B.
 - [ ] 🟢 **Test manuel désactivation live** : compte désactivé déconnecté immédiatement.

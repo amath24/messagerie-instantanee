@@ -1,0 +1,173 @@
+<%# Page d'inscription publique — Création d'espace privé OU adhésion via lien d'invitation %>
+<%- include('partials/head', {
+  title: typeof invitedWorkspace !== 'undefined' && invitedWorkspace ? `Rejoindre ${invitedWorkspace.name}` : 'Créer un compte',
+  bodyClass: 'auth-page'
+}) %>
+
+<%
+  const vals = typeof formValues !== 'undefined' && formValues ? formValues : {};
+  const invited = typeof invitedWorkspace !== 'undefined' && invitedWorkspace ? invitedWorkspace : null;
+  const tokenVal = typeof inviteToken !== 'undefined' ? inviteToken : '';
+%>
+
+<div class="auth-page__band" aria-hidden="true"></div>
+
+<main class="auth-page__main">
+  <section class="auth-card auth-card--wide" aria-label="Inscription Waxtaan">
+    <header class="auth-card__header">
+      <div class="auth-card__top-actions">
+        <button type="button" class="btn btn--outline btn--xs js-theme-toggle" aria-pressed="false">
+          <span class="js-theme-label">Thème sombre</span>
+        </button>
+      </div>
+      <div class="auth-card__icon" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+          <path d="M8 9h8M8 13h5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <% if (invited) { %>
+        <h1 class="auth-card__title">Rejoindre « <%= invited.name %> »</h1>
+        <p class="auth-card__subtitle">Vous avez été invité(e) à la discussion générale de cet espace</p>
+      <% } else { %>
+        <h1 class="auth-card__title">Créer votre espace privé</h1>
+        <p class="auth-card__subtitle">Vous serez administrateur de votre propre discussion</p>
+      <% } %>
+    </header>
+
+    <form action="/register" method="POST" class="form js-register-form" novalidate>
+      <% if (tokenVal) { %>
+        <input type="hidden" name="inviteToken" value="<%= tokenVal %>">
+      <% } %>
+
+      <% if (!invited) { %>
+        <div class="field">
+          <label for="reg-workspace" class="field__label">Nom de votre espace <span class="text-muted">(optionnel)</span></label>
+          <input
+            type="text"
+            id="reg-workspace"
+            name="workspaceName"
+            class="field__input"
+            placeholder="Ex. Équipe L2, Mon groupe…"
+            value="<%= vals.workspaceName || '' %>"
+            maxlength="80"
+          >
+        </div>
+      <% } %>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="reg-firstname" class="field__label">Prénom</label>
+          <input
+            type="text"
+            id="reg-firstname"
+            name="firstName"
+            class="field__input"
+            placeholder="Ex. Fatou"
+            value="<%= vals.firstName || '' %>"
+            required
+            maxlength="60"
+            autofocus
+          >
+        </div>
+
+        <div class="field">
+          <label for="reg-lastname" class="field__label">Nom</label>
+          <input
+            type="text"
+            id="reg-lastname"
+            name="lastName"
+            class="field__input"
+            placeholder="Ex. Ndiaye"
+            value="<%= vals.lastName || '' %>"
+            required
+            maxlength="60"
+          >
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="reg-username" class="field__label">Identifiant</label>
+        <input
+          type="text"
+          id="reg-username"
+          name="username"
+          class="field__input"
+          placeholder="Ex. f.ndiaye (3 caractères min.)"
+          value="<%= vals.username || '' %>"
+          autocomplete="username"
+          required
+          minlength="3"
+          maxlength="60"
+        >
+      </div>
+
+      <div class="field">
+        <label for="reg-email" class="field__label">E-mail <span class="text-muted">(optionnel)</span></label>
+        <input
+          type="email"
+          id="reg-email"
+          name="email"
+          class="field__input"
+          placeholder="fatou.ndiaye@unchk.edu.sn"
+          value="<%= vals.email || '' %>"
+          autocomplete="email"
+        >
+      </div>
+
+      <div class="field">
+        <label for="reg-password" class="field__label">Mot de passe</label>
+        <div class="input-group">
+          <input
+            type="password"
+            id="reg-password"
+            name="password"
+            class="field__input"
+            placeholder="6 caractères minimum"
+            autocomplete="new-password"
+            required
+            minlength="6"
+          >
+          <button
+            type="button"
+            class="input-group__btn js-toggle-password"
+            data-target="reg-password"
+            aria-label="Afficher le mot de passe"
+            aria-pressed="false"
+          >
+            Afficher
+          </button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="reg-confirm" class="field__label">Confirmer le mot de passe</label>
+        <input
+          type="password"
+          id="reg-confirm"
+          name="confirmPassword"
+          class="field__input"
+          placeholder="Répétez le mot de passe"
+          autocomplete="new-password"
+          required
+          minlength="6"
+        >
+        <p class="field__error is-hidden js-register-match-error"></p>
+      </div>
+
+      <% if (typeof error !== 'undefined' && error) { %>
+        <p class="field__error" role="alert"><%= error %></p>
+      <% } %>
+
+      <button type="submit" class="btn btn--primary btn--block">
+        <%= invited ? 'Rejoindre la discussion' : 'Créer mon espace' %>
+      </button>
+    </form>
+
+    <p class="auth-switch">
+      Déjà inscrit ? <a href="/login" class="auth-switch__link">Se connecter</a>
+    </p>
+  </section>
+</main>
+
+<%- include('partials/scripts', { extraScripts: ['/js/auth.js'] }) %>
