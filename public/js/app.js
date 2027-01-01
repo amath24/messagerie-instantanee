@@ -233,12 +233,11 @@
     if (buttons.length === 0) return;
 
     const syncButtons = (isDark) => {
+      const labelText = isDark ? 'Passer au thème clair' : 'Passer au thème sombre';
       buttons.forEach((btn) => {
         btn.setAttribute('aria-pressed', String(isDark));
-        const label = btn.querySelector('.js-theme-label');
-        if (label) {
-          label.textContent = isDark ? 'Thème clair' : 'Thème sombre';
-        }
+        btn.setAttribute('aria-label', labelText);
+        btn.setAttribute('title', labelText);
       });
     };
 

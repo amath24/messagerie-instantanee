@@ -26,6 +26,16 @@
     <div class="sidebar__actions">
       <button
         type="button"
+        class="btn-icon btn-icon--sm js-theme-toggle"
+        aria-label="Changer de thème"
+        title="Changer de thème"
+        aria-pressed="false"
+      >
+        <%- include('theme-icon') %>
+      </button>
+
+      <button
+        type="button"
         class="btn-icon js-open-modal"
         data-modal-target="modal-create-room"
         title="Nouvelle discussion (inviter des membres)"
@@ -57,9 +67,6 @@
             <a href="/admin/users" class="dropdown-menu__item">Administration</a>
           <% } %>
           <a href="/profile" class="dropdown-menu__item">Mon profil</a>
-          <button type="button" class="dropdown-menu__item js-theme-toggle" aria-pressed="false">
-            <span class="js-theme-label">Thème sombre</span>
-          </button>
           <a href="/messages" class="dropdown-menu__item">Fermer la discussion</a>
           <form action="/logout" method="POST" class="dropdown-menu__form">
             <button type="submit" class="dropdown-menu__item dropdown-menu__item--danger">Déconnexion</button>

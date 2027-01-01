@@ -202,6 +202,27 @@ textarea {
   height: 32px;
 }
 
+.btn-icon--on-primary {
+  color: var(--color-on-primary);
+}
+
+.btn-icon--on-primary:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+/* Icônes soleil / lune selon le thème actif */
+.theme-icon--sun {
+  display: none;
+}
+
+[data-theme='dark'] .theme-icon--moon {
+  display: none;
+}
+
+[data-theme='dark'] .theme-icon--sun {
+  display: block;
+}
+
 /* ---------- Badges de statut ---------- */
 .badge {
   display: inline-flex;
